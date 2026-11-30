@@ -10,5 +10,3 @@ Numbers should stay in order. The site reads `0001.json` upward and tolerates sm
 Screenshots: upload the image to `images/` and set `"image": "images/your-file.jpg"`.
 Site name, links and About text live in `site.json`.
 
-## Preview locally
-Browsers block file loading from disk, so run `python3 -m http.server` in this folder and open http://localhost:8000.
