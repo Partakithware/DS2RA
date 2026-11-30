@@ -15,7 +15,7 @@ async function gql(query, variables) {
     headers: {
       'content-type': 'application/json',
       accept: 'application/json',
-      'Application-Name': 'DS2RA Archive',
+      'Application-Name': 'DS2RA',
       'Application-Version': '1.0.0',
       'User-Agent': 'DS2RA-Archive/1.0.0 (+https://github.com/Partakithware/DS2RA)'
     },
