@@ -32,7 +32,7 @@ async function adaptive(build, fields, variables) {
   for (let i = 0; i < 6; i++) {
     const res = await gql(build(fields.join(' ')), variables);
     if (!res.errors) return res.data;
-    const bad = res.errors.map(e => (e.message.match(/field "(\w+)"/) || [])[1]).filter(f => f && fields.includes(f));
+    const bad = res.errors.map(e => (e.message.match(/[Ff]ield\s+['"`](\w+)['"`]/) || [])[1]).filter(f => f && fields.includes(f));
     if (!bad.length) throw new Error('Nexus GraphQL error: ' + JSON.stringify(res.errors));
     console.warn('Dropping unknown field(s):', bad.join(', '));
     fields = fields.filter(f => !bad.includes(f));
@@ -53,7 +53,7 @@ const day = t => {
 };
 
 // 1. Game id for the domain
-const g = await adaptive(f => `query($d:String!){ game(domain:$d){ ${f} } }`, ['id'], { d: DOMAIN });
+const g = await adaptive(f => `query($d:String!){ game(domainName:$d){ ${f} } }`, ['id'], { d: DOMAIN });
 const gameId = g.game && g.game.id;
 if (!gameId) throw new Error('Could not find the game id for ' + DOMAIN);
 
