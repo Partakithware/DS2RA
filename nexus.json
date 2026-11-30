@@ -3,11 +3,11 @@
   "items": [
     {
       "type": "release",
-      "title": "Dungeon Siege 2 Remastered - Patch 0.1.0",
-      "version": "0.1.0",
+      "title": "Dungeon Siege 2 Remastered Python Core",
+      "version": "0.6.6",
       "channel": "stable",
-      "date": "2026-09-22",
-      "description": "",
+      "date": "2026-11-20",
+      "description": "Dungeon Siege 2 Remastered 0.6.6, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
       "tags": [
         "main",
         "nexus"
@@ -15,557 +15,7 @@
       "links": [
         {
           "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=875"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered - 0.2.0 - Python Patch",
-      "version": "0.2.0",
-      "channel": "stable",
-      "date": "2026-09-24",
-      "description": "",
-      "tags": [
-        "main",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=876"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered v0.3.0 Python Installer",
-      "version": "0.3.0",
-      "channel": "archive",
-      "date": "2026-10-03",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=877"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered v0.3.1 Python Installer",
-      "version": "0.3.1",
-      "channel": "archive",
-      "date": "2026-10-03",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=878"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered 0.3.2 Python Installer",
-      "version": "0.3.2",
-      "channel": "archive",
-      "date": "2026-10-04",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=879"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered 0.4.0 Python Prebuilt",
-      "version": "0.4.0",
-      "channel": "archive",
-      "date": "2026-10-10",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=880"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Upscaled Game Textures",
-      "version": "0.4.0",
-      "channel": "archive",
-      "date": "2026-10-10",
-      "description": "Compatible with newer versions of the mod unless otherwise specified",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=881"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered 0.4.1 Python Prebuilt",
-      "version": "0.4.1",
-      "channel": "archive",
-      "date": "2026-10-17",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=882"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered 0.5.0 Python Prebuilt",
-      "version": "0.5.0",
-      "channel": "archive",
-      "date": "2026-10-18",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=883"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Autocast Expansion",
-      "version": "0.5.0",
-      "channel": "stable",
-      "date": "2026-10-18",
-      "description": "An optional add-on for Dungeon Siege II Remastered that turns the spellbook's four reserve slots (7-10) into autocast slots. It shows one \"Autocast Spells\" heading over slots 5-10 instead of separate \"Autocast Spells\" and \"Reserve Spells\" headings.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=884"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Custom Buff Limit",
-      "version": "0.5.0",
-      "channel": "stable",
-      "date": "2026-10-18",
-      "description": "An optional add-on for Dungeon Siege II Remastered that lets you choose how many buffs each character can hold at the same time.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=885"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python Prebuilt",
-      "version": "0.5.1",
-      "channel": "archive",
-      "date": "2026-10-24",
-      "description": "",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=896"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "AI Upscaled Game Textures",
-      "version": "0.5.1",
-      "channel": "stable",
-      "date": "2026-10-24",
-      "description": "- Fixes water that renders as pure black. - Compatible with newer versions of the mod unless otherwise specified.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=897"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "AI Upscaled Game Textures Update - 0.4.0 to 0.5.1",
-      "version": "0.5.1",
-      "channel": "stable",
-      "date": "2026-10-24",
-      "description": "Are you on v0.4.0 of the AI Upscaled Game Textures? Then use this download to update your texture pack from 0.4.0 to 0.5.1, which fixes the pure-black water bug without requiring you to download the full 7 GB pack again.",
-      "tags": [
-        "update",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=898"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Fog Distance Customization",
-      "version": "0.5.1",
-      "channel": "archive",
-      "date": "2026-10-24",
-      "description": "An optional add-on for Dungeon Siege II Remastered that pushes the game's fog distance further back, or removes it, so you see more of the world.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=899"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Fog Distance Customization",
-      "version": "0.5.1",
-      "channel": "stable",
-      "date": "2026-10-24",
-      "description": "An optional add-on for Dungeon Siege II Remastered that pushes the game's fog distance further back, or removes it, so you see more of the world.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=900"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Party Find",
-      "version": "0.6.0",
-      "channel": "stable",
-      "date": "2026-11-13",
-      "description": "Party Find, an optional gameplay add-on for Dungeon Siege 2 Remastered 0.6.0: adds up the magic find and gold find of every party member, where the original game only counts the member with the highest value.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=934"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python Core",
-      "version": "0.6.0",
-      "channel": "archive",
-      "date": "2026-11-13",
-      "description": "Dungeon Siege 2 Remastered 0.6.0, Python Core edition (was \"pre-built Python edition\"): the remaster with the adaptive menu ready-made, now with Broken World Remastered for the English Broken World. HD UI Textures are now optional, not included here.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=935"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "AI Upscaled UI Textures",
-      "version": "0.6.0",
-      "channel": "stable",
-      "date": "2026-11-13",
-      "description": "AI Upscaled UI and Menu Textures for Dungeon Siege 2 Remastered 0.6.0: the interface and menu textures, map icons and the minimap / Tab map at 4x, upscaled with Real-ESRGAN.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=936"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "AI Upscaled Broken World UI Textures",
-      "version": "0.6.0",
-      "channel": "stable",
-      "date": "2026-11-14",
-      "description": "AI Upscaled Broken World UI and Menu Textures for Broken World Remastered 0.6.0: the interface, menu, icon and map art Broken World adds or changes, and the minimap of its new world, at 4x.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=937"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "AI Upscaled Broken World Game Textures",
-      "version": "0.6.0",
-      "channel": "stable",
-      "date": "2026-11-14",
-      "description": "AI Upscaled Broken World Game Textures for Broken World Remastered 0.6.0: the about 3,000 textures Broken World adds or changes (terrain, characters and armor, monsters, items, weapons, spell effects) at 4x.",
-      "tags": [
-        "optional",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=938"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python Core",
-      "version": "0.6.1",
-      "channel": "archive",
-      "date": "2026-11-14",
-      "description": "Dungeon Siege 2 Remastered 0.6.1, Python Core edition (was \"pre-built Python edition\"): the remaster with the adaptive menu ready-made, now with Broken World Remastered for the English Broken World. HD UI Textures are now optional, not included here.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=939"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python Core",
-      "version": "0.6.2",
-      "channel": "archive",
-      "date": "2026-11-15",
-      "description": "Dungeon Siege 2 Remastered 0.6.2, Python Core edition (was \"pre-built Python edition\"): the remaster with the adaptive menu ready-made, now with Broken World Remastered for the English Broken World. HD UI Textures are now optional, not included here.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=940"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python Core",
-      "version": "0.6.3",
-      "channel": "archive",
-      "date": "2026-11-15",
-      "description": "Dungeon Siege 2 Remastered 0.6.3, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=941"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python",
-      "version": "0.6.4",
-      "channel": "archive",
-      "date": "2026-11-17",
-      "description": "Dungeon Siege 2 Remastered 0.6.4, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=942"
-        },
-        {
-          "label": "Mod page",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
-        }
-      ]
-    },
-    {
-      "type": "release",
-      "title": "Dungeon Siege 2 Remastered Python Core",
-      "version": "0.6.4",
-      "channel": "archive",
-      "date": "2026-11-17",
-      "description": "Dungeon Siege 2 Remastered 0.6.4, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
-      "tags": [
-        "archived",
-        "nexus"
-      ],
-      "links": [
-        {
-          "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=943"
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=955"
         },
         {
           "label": "Mod page",
@@ -598,10 +48,494 @@
     {
       "type": "release",
       "title": "Dungeon Siege 2 Remastered Python Core",
-      "version": "0.6.6",
+      "version": "0.6.4",
+      "channel": "archive",
+      "date": "2026-11-17",
+      "description": "Dungeon Siege 2 Remastered 0.6.4, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=943"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Python Core",
+      "version": "0.6.3",
+      "channel": "archive",
+      "date": "2026-11-15",
+      "description": "Dungeon Siege 2 Remastered 0.6.3, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=941"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Python Core",
+      "version": "0.6.2",
+      "channel": "archive",
+      "date": "2026-11-15",
+      "description": "Dungeon Siege 2 Remastered 0.6.2, Python Core edition (was \"pre-built Python edition\"): the remaster with the adaptive menu ready-made, now with Broken World Remastered for the English Broken World. HD UI Textures are now optional, not included here.",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=940"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Python Core",
+      "version": "0.6.1",
+      "channel": "archive",
+      "date": "2026-11-14",
+      "description": "Dungeon Siege 2 Remastered 0.6.1, Python Core edition (was \"pre-built Python edition\"): the remaster with the adaptive menu ready-made, now with Broken World Remastered for the English Broken World. HD UI Textures are now optional, not included here.",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=939"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled Broken World Game Textures",
+      "version": "0.6.0",
       "channel": "stable",
-      "date": "2026-11-20",
-      "description": "Dungeon Siege 2 Remastered 0.6.6, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
+      "date": "2026-11-14",
+      "description": "AI Upscaled Broken World Game Textures for Broken World Remastered 0.6.0: the about 3,000 textures Broken World adds or changes (terrain, characters and armor, monsters, items, weapons, spell effects) at 4x.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=938"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled Broken World UI Textures",
+      "version": "0.6.0",
+      "channel": "stable",
+      "date": "2026-11-14",
+      "description": "AI Upscaled Broken World UI and Menu Textures for Broken World Remastered 0.6.0: the interface, menu, icon and map art Broken World adds or changes, and the minimap of its new world, at 4x.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=937"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled UI Textures",
+      "version": "0.6.0",
+      "channel": "stable",
+      "date": "2026-11-13",
+      "description": "AI Upscaled UI and Menu Textures for Dungeon Siege 2 Remastered 0.6.0: the interface and menu textures, map icons and the minimap / Tab map at 4x, upscaled with Real-ESRGAN.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=936"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Python Core",
+      "version": "0.6.0",
+      "channel": "archive",
+      "date": "2026-11-13",
+      "description": "Dungeon Siege 2 Remastered 0.6.0, Python Core edition (was \"pre-built Python edition\"): the remaster with the adaptive menu ready-made, now with Broken World Remastered for the English Broken World. HD UI Textures are now optional, not included here.",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=935"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Party Find",
+      "version": "0.6.0",
+      "channel": "stable",
+      "date": "2026-11-13",
+      "description": "Party Find, an optional gameplay add-on for Dungeon Siege 2 Remastered 0.6.0: adds up the magic find and gold find of every party member, where the original game only counts the member with the highest value.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=934"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Fog Distance Customization",
+      "version": "0.5.1",
+      "channel": "stable",
+      "date": "2026-10-24",
+      "description": "An optional add-on for Dungeon Siege II Remastered that pushes the game's fog distance further back, or removes it, so you see more of the world.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=900"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled Game Textures Update - 0.4.0 to 0.5.1",
+      "version": "0.5.1",
+      "channel": "stable",
+      "date": "2026-10-24",
+      "description": "Are you on v0.4.0 of the AI Upscaled Game Textures? Then use this download to update your texture pack from 0.4.0 to 0.5.1, which fixes the pure-black water bug without requiring you to download the full 7 GB pack again.",
+      "tags": [
+        "update",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=898"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled Game Textures",
+      "version": "0.5.1",
+      "channel": "stable",
+      "date": "2026-10-24",
+      "description": "- Fixes water that renders as pure black. - Compatible with newer versions of the mod unless otherwise specified.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=897"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Python Prebuilt",
+      "version": "0.5.1",
+      "channel": "archive",
+      "date": "2026-10-24",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=896"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Custom Buff Limit",
+      "version": "0.5.0",
+      "channel": "stable",
+      "date": "2026-10-18",
+      "description": "An optional add-on for Dungeon Siege II Remastered that lets you choose how many buffs each character can hold at the same time.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=885"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Autocast Expansion",
+      "version": "0.5.0",
+      "channel": "stable",
+      "date": "2026-10-18",
+      "description": "An optional add-on for Dungeon Siege II Remastered that turns the spellbook's four reserve slots (7-10) into autocast slots. It shows one \"Autocast Spells\" heading over slots 5-10 instead of separate \"Autocast Spells\" and \"Reserve Spells\" headings.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=884"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered 0.5.0 Python Prebuilt",
+      "version": "0.5.0",
+      "channel": "archive",
+      "date": "2026-10-18",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=883"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered 0.4.1 Python Prebuilt",
+      "version": "0.4.1",
+      "channel": "archive",
+      "date": "2026-10-17",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=882"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Upscaled Game Textures",
+      "version": "0.4.0",
+      "channel": "archive",
+      "date": "2026-10-10",
+      "description": "Compatible with newer versions of the mod unless otherwise specified",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=881"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered 0.4.0 Python Prebuilt",
+      "version": "0.4.0",
+      "channel": "archive",
+      "date": "2026-10-10",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=880"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered 0.3.2 Python Installer",
+      "version": "0.3.2",
+      "channel": "archive",
+      "date": "2026-10-04",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=879"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered v0.3.1 Python Installer",
+      "version": "0.3.1",
+      "channel": "archive",
+      "date": "2026-10-03",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=878"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered v0.3.0 Python Installer",
+      "version": "0.3.0",
+      "channel": "archive",
+      "date": "2026-10-03",
+      "description": "",
+      "tags": [
+        "archived",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=877"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered - 0.2.0 - Python Patch",
+      "version": "0.2.0",
+      "channel": "stable",
+      "date": "2026-09-24",
+      "description": "",
       "tags": [
         "main",
         "nexus"
@@ -609,7 +543,29 @@
       "links": [
         {
           "label": "Download on Nexus",
-          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=955"
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=876"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered - Patch 0.1.0",
+      "version": "0.1.0",
+      "channel": "stable",
+      "date": "2026-09-22",
+      "description": "",
+      "tags": [
+        "main",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=875"
         },
         {
           "label": "Mod page",
