@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Siege 2 Remastered – Community Archive</title>
+<meta name="description" content="Community archive for Dungeon Siege 2 Remastered: downloads, changelogs and screenshots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 3h24v14c0 7-6 11-12 13C10 28 4 24 4 17z' fill='%23b3402f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17191c; --surface:#1e2125; --raised:#262a2f; --line:#33383e;
+  --text:#e6e4df; --muted:#9ba0a7; --accent:#b3402f; --link:#e07a6b;
+  --ok:#78b98a; --warn:#d9a95a; --dim:#9aa0b0;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Spectral",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans)}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:.75rem;height:3.25rem;justify-content:flex-end}
+.brand{font:700 1.15rem var(--serif);color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand small{font:400 .9rem var(--sans);color:var(--muted);margin-left:.6rem}
+.top .sp{flex:1}
+.btn{display:inline-block;padding:.4rem .95rem;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--text);font-weight:500;font-size:.95rem}
+.btn:hover{border-color:var(--muted);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#c24a38;border-color:#c24a38}
+
+.hero{background:#000;border-bottom:1px solid var(--line);text-align:center}
+.hero img{display:block;width:100%;max-width:1280px;height:auto;margin:0 auto;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,#000 80%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,#000 80%,transparent);
+  mask-composite:intersect}
+.hero p{margin:0 auto;padding:.9rem 1.5rem;color:var(--muted);max-width:38rem}
+
+
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.7rem .9rem;color:var(--muted);font:500 .98rem var(--sans);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+.n{margin-left:.45rem;padding:.05rem .45rem;border-radius:1rem;background:var(--raised);font-size:.8rem;color:var(--muted)}
+
+.layout{display:grid;grid-template-columns:1fr 17rem;gap:2.5rem;padding:1.75rem 0 4rem}
+h2.h{margin:0 0 1rem;font:600 1.1rem var(--sans)}
+.search{width:100%;padding:.55rem .8rem;margin-bottom:1rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
+
+.item{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:.2rem}
+.when{color:var(--muted);font-size:.92rem}
+.when b{display:block;color:var(--text);font-weight:600;font-size:1rem}
+.item h3{margin:0 0 .3rem;font:600 1.2rem var(--serif)}
+.item p{margin:0 0 .8rem;color:var(--muted);max-width:42rem}
+.tag{display:inline-block;margin:0 .35rem .3rem 0;padding:0 .5rem;border:1px solid var(--line);border-radius:4px;font-size:.82rem;color:var(--muted)}
+.lab{display:inline-block;margin-left:.5rem;padding:0 .5rem;border:1px solid currentColor;border-radius:4px;font:500 .8rem var(--sans);vertical-align:middle}
+.stable{color:var(--ok)} .beta{color:var(--warn)} .archive{color:var(--dim)} .latest{color:var(--link)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.cl h4{margin:1rem 0 .25rem;font:600 .95rem var(--sans)}
+.cl ul{margin:0;padding-left:1.2rem;max-width:42rem}
+.cl li{margin:.15rem 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.shot{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden;cursor:zoom-in;padding:0;text-align:left;color:inherit;font:inherit;width:100%}
+.shot:hover{border-color:var(--muted)}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--raised)}
+.shot span{display:block;padding:.6rem .8rem;font-size:.92rem}
+.shot span em{display:block;font-style:normal;color:var(--muted);font-size:.85rem}
+
+.res h3{margin:1.5rem 0 .5rem;font:600 1rem var(--sans);color:var(--muted)}
+.res h3:first-child{margin-top:0}
+.res a.r{display:block;padding:.8rem 1rem;margin-bottom:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
+.res a.r:hover{border-color:var(--muted);text-decoration:none}
+.res a.r b{display:block;color:var(--link);font-weight:500}
+.res a.r span{color:var(--muted);font-size:.93rem}
+
+aside .box{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:1rem;margin-bottom:1rem}
+aside h2{margin:0 0 .5rem;font:600 .95rem var(--sans);color:var(--muted)}
+aside p{margin:.2rem 0 .7rem}
+.about p{max-width:40rem}
+.note{margin:1rem 0;padding:.7rem 1rem;border:1px solid var(--warn);border-radius:6px;color:var(--warn);font-size:.93rem}
+.empty{padding:2rem 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);padding:0;max-width:min(92vw,1200px)}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
+dialog .cap{padding:.8rem 1.1rem;display:flex;gap:1rem;align-items:center}
+dialog .cap div{flex:1}
+[hidden]{display:none!important}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{order:-1}.item{grid-template-columns:1fr;gap:.4rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="btn" id="gh" href="#">GitHub</a>
+  <a class="btn primary" id="dc" href="#">Join Discord</a>
+</div></header>
+
+<div class="hero">
+  <a href="#downloads"><img id="logo" src="images/DS2R-Amli2.png" alt="Dungeon Siege 2 Remastered" width="2048" height="768"></a>
+  <p id="tagline"></p>
+</div>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="warn"></div>
+  <div class="layout">
+    <main id="main"><p class="empty">Loading…</p></main>
+    <aside id="side"></aside>
+  </div>
+</div>
+<footer><div class="wrap">Fan-made community archive. Not affiliated with the developers or publishers of Dungeon Siege.</div></footer>
+
+<dialog id="lb"><img id="lbi" alt=""><div class="cap"><div id="lbc"></div><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="close">Close</button></div></dialog>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var url=function(u){u=String(u||'');return /^\s*(javascript|data|vbscript):/i.test(u)?'#':esc(u)};
+  var fmt=function(d){var x=new Date(d+'T00:00:00');return d&&!isNaN(x)?x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):''};
+  var pad=function(n){return ('0000'+n).slice(-4)};
+  var site={},items=[],bad=[],shots=[],cur=0;
+
+  function get(path){
+    return fetch(path,{cache:'no-cache'}).then(function(r){
+      if(!r.ok) return null;
+      return r.json().catch(function(){bad.push(path);return null});
+    }).catch(function(){return null});
+  }
+  // Reads content/0001.json, 0002.json... in batches of 25 until a whole batch is missing.
+  async function loadContent(){
+    for(var start=1;start<10000;start+=25){
+      var names=[];for(var i=0;i<25;i++)names.push(pad(start+i));
+      var res=await Promise.all(names.map(function(n){return get('content/'+n+'.json')}));
+      var found=0;
+      res.forEach(function(j,k){if(j&&typeof j==='object'){found++;j._n=start+k;items.push(j)}});
+      if(!found&&!bad.length) break;
+      if(!found) break;
+    }
+    var nx=await get('nexus.json');
+    if(nx&&Array.isArray(nx.items))nx.items.forEach(function(j){j._n=0;items.push(j)});
+    items.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b._n-a._n});
+  }
+  var of=function(t){return items.filter(function(i){return i.type===t})};
+
+  var TABS=[['downloads','Downloads','release'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['about','About']];
+
+  function renderDownloads(){
+    var list=of('release');
+    var h='<input class="search" id="q" type="search" placeholder="Search downloads" aria-label="Search downloads"><div id="dl"></div>';
+    $('main').innerHTML=h;
+    function draw(){
+      var q=$('q').value.toLowerCase();
+      var rows=list.filter(function(r){return !q||[r.title,r.version,r.channel,r.description].concat(r.tags||[]).join(' ').toLowerCase().indexOf(q)>-1});
+      $('dl').innerHTML=rows.length?rows.map(function(r){
+        return '<article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+(r===list[0]?'<br><span class="latest">Latest</span>':'')+'</div><div><h3>'+esc(r.title)+(r.channel?'<span class="lab '+esc(r.channel)+'">'+esc(r.channel)+'</span>':'')+'</h3>'+
+          (r.description?'<p>'+esc(r.description)+'</p>':'')+
+          '<div>'+(r.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+
+          '<div class="acts">'+(r.links||[]).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
+      }).join(''):'<p class="empty">'+(list.length?'Nothing matches that search.':'No downloads posted yet.')+'</p>';
+    }
+    $('q').addEventListener('input',draw);draw();
+  }
+  function sec(t,a){return a&&a.length?'<h4>'+t+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
+  function renderChangelog(){
+    var l=of('changelog');
+    $('main').innerHTML=l.length?'<div class="cl">'+l.map(function(c){
+      return '<article class="item"><div class="when"><b>'+(c.version?'v'+esc(c.version):'')+'</b>'+fmt(c.date)+'</div><div><h3>'+esc(c.title)+'</h3>'+(c.description?'<p>'+esc(c.description)+'</p>':'')+sec('Added',c.added)+sec('Changed',c.changed)+sec('Fixed',c.fixed)+'</div></article>';
+    }).join('')+'</div>':'<p class="empty">No changelog entries yet.</p>';
+  }
+  function renderGallery(){
+    shots=of('screenshot');
+    $('main').innerHTML=shots.length?'<div class="grid">'+shots.map(function(s,i){
+      return '<button class="shot" data-i="'+i+'"><img loading="lazy" src="'+url(s.image)+'" alt="'+esc(s.caption||s.title||'Screenshot')+'"><span>'+esc(s.title||'')+(s.caption?'<em>'+esc(s.caption)+'</em>':'')+'</span></button>';
+    }).join('')+'</div>':'<p class="empty">No screenshots yet.</p>';
+  }
+  function renderResources(){
+    var l=of('link'),g={};
+    l.slice().sort(function(a,b){return a._n-b._n}).forEach(function(x){(g[x.group||'Other']=g[x.group||'Other']||[]).push(x)});
+    $('main').innerHTML=l.length?'<div class="res">'+Object.keys(g).map(function(k){
+      return '<h3>'+esc(k)+'</h3>'+g[k].map(function(x){return '<a class="r" href="'+url(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.title)+'</b><span>'+esc(x.description||'')+'</span></a>'}).join('');
+    }).join('')+'</div>':'<p class="empty">No resources yet.</p>';
+  }
+  function renderAbout(){
+    $('main').innerHTML='<div class="about"><h2 class="h">About this archive</h2>'+(site.about||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>';
+  }
+  var R={downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,about:renderAbout};
+
+  function show(){
+    var n=location.hash.slice(1);if(!R[n])n='downloads';
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',b.dataset.t===n)});
+    R[n]();
+  }
+
+  function lb(i){cur=(i+shots.length)%shots.length;var s=shots[cur];$('lbi').src=s.image;$('lbi').alt=s.caption||s.title||'';$('lbc').textContent=(s.title||'')+(s.caption?' – '+s.caption:'');if(!$('lb').open)$('lb').showModal()}
+  $('main').addEventListener('click',function(e){var b=e.target.closest('.shot');if(b)lb(+b.dataset.i)});
+  $('prev').onclick=function(){lb(cur-1)};$('next').onclick=function(){lb(cur+1)};$('close').onclick=function(){$('lb').close()};
+  $('lb').addEventListener('click',function(e){if(e.target===$('lb'))$('lb').close()});
+  document.addEventListener('keydown',function(e){if(!$('lb').open)return;if(e.key==='ArrowLeft')lb(cur-1);if(e.key==='ArrowRight')lb(cur+1)});
+
+  (async function(){
+    site=(await get('site.json'))||{name:'Dungeon Siege 2 Remastered'};
+    document.title=site.name+' – Community Archive';
+    $('logo').alt=site.name||'Dungeon Siege 2 Remastered';
+    $('tagline').textContent=site.tagline||'';
+    $('dc').href=url(site.discord);$('gh').href=url(site.github);
+    await loadContent();
+    $('tabs').innerHTML=TABS.map(function(t){var c=t[2]?of(t[2]).length:null;return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
+    $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)location.hash=b.dataset.t});
+    window.addEventListener('hashchange',show);
+    if(bad.length)$('warn').innerHTML='<div class="note">These files are not valid JSON and were skipped: '+bad.map(esc).join(', ')+'. Check for a missing comma or quote.</div>';
+    var rel=of('release')[0];
+    $('side').innerHTML=(rel?'<div class="box"><h2>Latest release</h2><p><b>'+esc(rel.title)+'</b><br><span style="color:var(--muted)">'+(rel.version?'v'+esc(rel.version)+' · ':'')+fmt(rel.date)+'</span></p>'+((rel.links||[])[0]?'<a class="btn primary" href="'+url(rel.links[0].url)+'" target="_blank" rel="noopener">'+esc(rel.links[0].label)+'</a>':'')+'</div>':'')+
+      '<div class="box"><h2>Contribute</h2><p>Post updates by adding a numbered JSON file to the content folder.</p><a href="'+url(site.github)+'">View on GitHub</a></div>';
+    show();
+  })();
+})();
+</script>
+</body>
+</html>

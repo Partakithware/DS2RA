@@ -1,0 +1,10 @@
+{
+  "type": "release",
+  "title": "Community Balance Variant",
+  "version": "0.9.2",
+  "channel": "beta",
+  "date": "2026-10-20",
+  "description": "Experimental rebalance of items and skills. Feedback is welcome in the Discord.",
+  "tags": ["balance", "multiplayer"],
+  "links": [{ "label": "Download", "url": "https://example.com/balance" }]
+}

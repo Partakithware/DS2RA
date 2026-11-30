@@ -1,0 +1,28 @@
+{
+  "_help": "HOW TO POST: 1) Copy this file into the content/ folder. 2) Rename it to the next number (0008.json, 0009.json...). 3) Set \"type\", fill in the fields for that type, and delete the lines you do not need. 4) Commit. The site updates in about a minute. Keys starting with _ are ignored.",
+
+  "type": "release",
+  "_types": "release = a download | changelog = a list of changes | screenshot = a gallery image | link = a resource link",
+
+  "title": "Name of the variant, update, image or link",
+  "date": "2026-12-01",
+  "description": "One or two sentences.",
+
+  "version": "1.0.0",
+  "channel": "stable",
+  "_channel": "stable | beta | archive",
+  "tags": ["singleplayer"],
+  "links": [
+    { "label": "Download", "url": "https://example.com/file.zip" }
+  ],
+
+  "added": ["New thing"],
+  "changed": ["Changed thing"],
+  "fixed": ["Fixed thing"],
+
+  "image": "images/my-screenshot.jpg",
+  "caption": "What the screenshot shows",
+
+  "group": "Guides",
+  "url": "https://example.com"
+}

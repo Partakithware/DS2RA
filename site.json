@@ -1,0 +1,10 @@
+{
+  "name": "Dungeon Siege 2 Remastered",
+  "tagline": "Community archive: downloads, changelogs and screenshots for every variant.",
+  "discord": "https://discord.gg/REPLACE-ME",
+  "github": "https://github.com/REPLACE-ME/REPLACE-ME",
+  "about": [
+    "This is a community-run archive for Dungeon Siege 2 Remastered. It collects download links for each variant, tracks changes between versions and gathers useful resources in one place.",
+    "To suggest an update, open an issue or pull request on GitHub, or ask in the Discord."
+  ]
+}
