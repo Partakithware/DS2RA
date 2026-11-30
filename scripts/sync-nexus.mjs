@@ -35,15 +35,24 @@ const [mod, filesRes, logs] = await Promise.all([
 const files = filesRes.files || [];
 const items = [];
 
-for (const f of files) {
+// Nexus keeps renamed or re-uploaded files as separate entries. If two entries have the
+// same version, date and description, treat them as one release and keep the newest.
+const seen = new Set();
+for (const f of [...files].sort((a, b) => b.file_id - a.file_id)) {
   const cat = String(f.category_name || 'MAIN').toUpperCase();
+  const version = f.mod_version || f.version || '';
+  const date = f.uploaded_timestamp ? day(f.uploaded_timestamp) : '';
+  const description = clean(f.description);
+  const key = [version, date, description].join('|');
+  if (seen.has(key)) continue;
+  seen.add(key);
   items.push({
     type: 'release',
     title: clean(f.name) || f.file_name,
-    version: f.mod_version || f.version || '',
+    version,
     channel: ['OLD_VERSION', 'ARCHIVED'].includes(cat) ? 'archive' : 'stable',
-    date: f.uploaded_timestamp ? day(f.uploaded_timestamp) : '',
-    description: clean(f.description),
+    date,
+    description,
     tags: [cat.toLowerCase().replace(/_/g, ' '), 'nexus'],
     links: [
       { label: 'Download on Nexus', url: `${PAGE}?tab=files&file_id=${f.file_id}` },
