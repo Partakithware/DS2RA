@@ -1,9 +1,0 @@
-{
-  "type": "changelog",
-  "title": "Main Release",
-  "version": "1.0.0",
-  "date": "2026-11-01",
-  "added": ["Sample: widescreen UI scaling", "Sample: new loading screen"],
-  "changed": ["Sample: updated default keybinds"],
-  "fixed": ["Sample: crash when opening the inventory"]
-}
