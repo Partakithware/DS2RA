@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS2R Archive – Post Editor</title>
+<style>
+:root{
+  --bg:#17191c; --surface:#1e2125; --raised:#262a2f; --line:#33383e;
+  --text:#e6e4df; --muted:#9ba0a7; --accent:#b3402f; --link:#e07a6b;
+  --ok:#78b98a; --warn:#d9a95a; --dim:#9aa0b0; --err:#e5736a;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .97rem/1.55 var(--sans)}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted)}
+.btn{display:inline-block;padding:.4rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--text);font:500 .93rem var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--muted);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#c24a38;border-color:#c24a38}
+.btn.small{padding:.2rem .6rem;font-size:.85rem}
+header.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem 1.2rem;background:var(--surface);border-bottom:1px solid var(--line)}
+header.bar h1{margin:0;font:700 1.15rem var(--serif)}
+.sp{flex:1}
+#folderName::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--muted);margin-right:.4rem}
+#folderName.on::before{background:var(--ok)}
+#msg{padding:0 1.2rem}
+.note{margin:.7rem 0 0;padding:.55rem .9rem;border:1px solid var(--warn);border-radius:6px;color:var(--warn);font-size:.92rem}
+.note.ok{border-color:var(--ok);color:var(--ok)} .note.err{border-color:var(--err);color:var(--err)}
+.app{display:grid;grid-template-columns:22rem 1fr;gap:1.5rem;padding:1.2rem;max-width:1300px;margin:0 auto}
+.side,.main{min-width:0}
+.panel{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:1rem;margin-bottom:1rem}
+.panel h2{margin:0 0 .6rem;font:600 .95rem var(--sans);color:var(--muted)}
+ul#list{list-style:none;margin:.8rem 0;padding:0}
+.pi{display:flex;gap:.3rem;margin-bottom:.35rem}
+.pi .pick{flex:1;min-width:0;display:grid;grid-template-columns:auto auto 1fr;gap:.2rem .55rem;align-items:center;text-align:left;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;cursor:pointer}
+.pi .pick:hover{border-color:var(--muted)}
+.pi.on .pick{border-color:var(--accent)}
+.pi .num{font:600 .85rem ui-monospace,Consolas,monospace;color:var(--link)}
+.pi .ty{font-size:.75rem;padding:0 .4rem;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.pi .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi small{grid-column:1/-1;color:var(--muted)}
+.pi .mini{width:2rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer}
+.pi .mini:hover{color:var(--text);border-color:var(--muted)}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.6rem .9rem;color:var(--muted);font:500 .95rem var(--sans);cursor:pointer}
+.tab[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+label.f{display:block;margin:0 0 .8rem;font-weight:500;font-size:.9rem}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=date],select,textarea{display:block;width:100%;margin-top:.25rem;padding:.5rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:400 .95rem var(--sans)}
+textarea{min-height:5rem;resize:vertical}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.lrow{display:grid;grid-template-columns:1fr 2fr auto;gap:.5rem;margin-bottom:.4rem}
+.lrow input{margin-top:0}
+.file{font:.85rem ui-monospace,Consolas,monospace;color:var(--muted)}
+.thumb{display:block;max-width:18rem;max-height:11rem;margin:.5rem 0;border:1px solid var(--line);border-radius:6px}
+.err{color:var(--err);margin:.3rem 0 .8rem;font-size:.92rem}
+.err ul{margin:.2rem 0;padding-left:1.2rem}
+details{margin:.8rem 0}
+summary{cursor:pointer;color:var(--muted)}
+pre{margin:.5rem 0 0;padding:.7rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:auto;font-size:.82rem}
+.help{font-size:.9rem;color:var(--muted)}
+.help li{margin:.25rem 0}
+
+/* site-style preview (copied from the site's stylesheet) */
+.prev h2.h{margin:0 0 1rem;font:600 1.1rem var(--sans)}
+.item{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:.2rem}
+.when{color:var(--muted);font-size:.92rem}
+.when b{display:block;color:var(--text);font-weight:600;font-size:1rem}
+.item h3{margin:0 0 .3rem;font:600 1.2rem var(--serif)}
+.item p{margin:0 0 .8rem;color:var(--muted);max-width:42rem}
+.tag{display:inline-block;margin:0 .35rem .3rem 0;padding:0 .5rem;border:1px solid var(--line);border-radius:4px;font-size:.82rem;color:var(--muted)}
+.lab{display:inline-block;margin-left:.5rem;padding:0 .5rem;border:1px solid currentColor;border-radius:4px;font:500 .8rem var(--sans);vertical-align:middle}
+.stable{color:var(--ok)} .beta{color:var(--warn)} .archive{color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.cl h4{margin:1rem 0 .25rem;font:600 .95rem var(--sans)}
+.cl ul{margin:0;padding-left:1.2rem;max-width:42rem}
+.cl li{margin:.15rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.shot{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--raised)}
+.shot span{display:block;padding:.6rem .8rem;font-size:.92rem}
+.shot span em{display:block;font-style:normal;color:var(--muted);font-size:.85rem}
+.res a.r{display:block;padding:.8rem 1rem;margin-bottom:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
+.res a.r b{display:block;color:var(--link);font-weight:500}
+.res a.r span{color:var(--muted);font-size:.93rem}
+.ugroup .bio{margin:0 0 1rem;color:var(--muted)}
+.ugroup>h2.h{padding-bottom:.5rem;border-bottom:1px solid var(--accent)}
+.ugroup .grid,.ugroup .res{margin-top:1rem}
+.empty{padding:1.5rem 0;color:var(--muted)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.item{grid-template-columns:1fr;gap:.4rem}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Post Editor</h1>
+  <span id="folderName" class="muted">No folder connected</span>
+  <span class="sp"></span>
+  <button class="btn primary" id="btnOpen">Open my folder</button>
+  <label class="btn" id="lblImport">Import folder<input type="file" id="impDir" webkitdirectory multiple hidden></label>
+  <button class="btn" id="btnZip">Download zip</button>
+</header>
+<div id="msg"></div>
+
+<div class="app">
+  <section class="side">
+    <div class="panel">
+      <button class="btn primary" id="btnNew">+ New post</button>
+      <ul id="list"></ul>
+      <label class="help"><input type="checkbox" id="tidy" checked> Keep numbers tight when I delete a post</label>
+    </div>
+    <div class="panel">
+      <h2>Your profile (optional)</h2>
+      <label class="f">Display name<input type="text" id="p_display"></label>
+      <label class="f">Short bio<textarea id="p_bio"></textarea></label>
+      <div class="cols">
+        <label class="f">Your link<input type="text" id="p_url" placeholder="https://"></label>
+        <label class="f">Link text<input type="text" id="p_urlLabel"></label>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>How it works</h2>
+      <ol class="help" style="padding-left:1.1rem;margin:0">
+        <li>Click <b>Open my folder</b> and choose your folder inside <code>users/</code> (for example <code>users/Hades@DK</code>). Existing posts load automatically.</li>
+        <li>Click <b>+ New post</b>, fill in the form, click <b>Save post</b>. The numbered file is written for you.</li>
+        <li>Check <b>View as site</b> to see how it will look.</li>
+        <li>Commit your folder and open a pull request.</li>
+      </ol>
+      <p class="help" id="browserNote" hidden>This browser can't save straight into a folder. Use <b>Import folder</b> to load your posts and <b>Download zip</b> to save them (Chrome or Edge is easiest).</p>
+    </div>
+  </section>
+
+  <section class="main">
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabEdit" role="tab" aria-selected="true">Edit</button>
+      <button class="tab" id="tabSite" role="tab" aria-selected="false">View as site</button>
+    </div>
+    <div id="pane"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var safeUrl=function(u){u=String(u||'');return /^\s*(javascript|data|vbscript):/i.test(u)?'#':esc(u)};
+var pad=function(n){return ('0000'+n).slice(-4)};
+var two=function(n){return ('0'+n).slice(-2)};
+var today=function(){var d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+var fmt=function(d){var x=new Date(d+'T00:00:00');return d&&!isNaN(x)?x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):''};
+var clone=function(o){return JSON.parse(JSON.stringify(o))};
+var PLACEHOLDER="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='160' height='100' fill='%23262a2f'/%3E%3Ctext x='80' y='55' fill='%239ba0a7' font-family='sans-serif' font-size='12' text-anchor='middle'%3Eimage missing%3C/text%3E%3C/svg%3E";
+var TYPES=[['release','Release (a download)'],['changelog','Changelog (list of changes)'],['screenshot','Screenshot'],['link','Resource link']];
+var KNOWN=['type','title','date','description','version','channel','tags','links','added','changed','fixed','image','caption','url'];
+var LS='ds2r-post-editor-v1';
+
+var posts=[],profile={},images={},imgTaken={},skipped={};
+var dir=null,contentDir=null,imagesDir=null;
+var ed=null,mode='edit',dirty=false,tick=0;
+
+/* ---------- messages ---------- */
+var msgTimer;
+function msg(text,kind){
+  clearTimeout(msgTimer);
+  $('msg').innerHTML=text?'<div class="note '+(kind||'')+'">'+esc(text)+'</div>':'';
+  if(text&&kind==='ok')msgTimer=setTimeout(function(){$('msg').innerHTML=''},4000);
+}
+
+/* ---------- numbering ---------- */
+function nextN(){
+  var m=0;
+  posts.forEach(function(p){if(p.n>m)m=p.n});
+  Object.keys(skipped).forEach(function(k){var n=parseInt(k,10);if(n>m)m=n});
+  return m+1;
+}
+function tidyNumbers(){
+  if(Object.keys(skipped).length)return;
+  posts.sort(function(a,b){return a.n-b.n});
+  posts.forEach(function(p,i){p.n=i+1});
+  if(ed&&ed.id){var p=find(ed.id);if(p)ed.n=p.n}
+}
+function find(id){for(var i=0;i<posts.length;i++)if(posts[i].id===id)return posts[i];return null}
+
+/* ---------- local draft (so a browser refresh does not lose the list) ---------- */
+function persistLocal(){
+  try{localStorage.setItem(LS,JSON.stringify({posts:posts.map(function(p){return{n:p.n,data:p.data}}),profile:profile}))}catch(e){}
+}
+function restoreLocal(){
+  try{
+    var s=JSON.parse(localStorage.getItem(LS)||'null');
+    if(s&&Array.isArray(s.posts)&&s.posts.length){
+      posts=s.posts.map(function(p){return{id:++tick,n:p.n,data:p.data}});
+      profile=s.profile||{};
+      msg('Restored your last session from this browser. Images are not kept here: open your folder to reload them.','warn');
+    }
+  }catch(e){}
+}
+
+/* ---------- folder access (Chrome / Edge) ---------- */
+async function readJson(h,name){
+  try{var f=await (await h.getFileHandle(name)).getFile();return JSON.parse(await f.text())}catch(e){return null}
+}
+async function fileByPath(root,path){
+  var segs=String(path).split('/').filter(Boolean);
+  if(!segs.length||segs.indexOf('..')>-1)return null;
+  try{
+    var h=root;
+    for(var i=0;i<segs.length-1;i++)h=await h.getDirectoryHandle(segs[i]);
+    return await (await h.getFileHandle(segs[segs.length-1])).getFile();
+  }catch(e){return null}
+}
+async function openFolder(){
+  var h;
+  try{h=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){return}
+  await useFolder(h);
+}
+async function useFolder(h){
+  var names=[];
+  for await(var ent of h.entries())names.push(ent[0]);
+  if(names.indexOf('site.json')>-1||names.indexOf('index.html')>-1||names.indexOf('users.json')>-1){
+    msg('That looks like the main site folder, not your own. Choose your folder inside users/ (for example users/Hades@DK).','err');
+    return;
+  }
+  var cd=await h.getDirectoryHandle('content',{create:true});
+  var idr=await h.getDirectoryHandle('images',{create:true});
+  var loaded=[],sk={},bad=[];
+  for await(var e of cd.entries()){
+    var m=/^(\d{4,})\.json$/.exec(e[0]);
+    if(!m||e[1].kind!=='file')continue;
+    try{
+      var j=JSON.parse(await (await e[1].getFile()).text());
+      if(!j||typeof j!=='object'||Array.isArray(j))throw new Error('not an object');
+      loaded.push({id:++tick,n:parseInt(m[1],10),data:j});
+    }catch(err){sk[e[0]]=1;bad.push(e[0])}
+  }
+  var taken={};
+  for await(var ie of idr.entries())taken[ie[0]]=1;
+
+  if(posts.length&&loaded.length&&!confirm('Replace the posts currently in the editor with the '+loaded.length+' found in this folder?'))return;
+  var keepCurrent=false;
+  if(posts.length&&!loaded.length){
+    if(!confirm('This folder has no posts yet. Save the '+posts.length+' post(s) currently in the editor into it?'))return;
+    keepCurrent=true;
+  }
+  dir=h;contentDir=cd;imagesDir=idr;imgTaken=taken;skipped=sk;
+  var prof=await readJson(h,'profile.json');
+  if(!keepCurrent){
+    posts=loaded.sort(function(a,b){return a.n-b.n});
+    profile=prof&&typeof prof==='object'?prof:{};
+    images={};
+    for(var i=0;i<posts.length;i++){
+      var im=posts[i].data.image;
+      if(typeof im==='string'&&im&&!/^(https?:)?\/\//i.test(im)&&!images[im]){
+        var f=await fileByPath(h,im);
+        if(f)images[im]={blob:f,url:URL.createObjectURL(f),pending:false};
+      }
+    }
+    ed=null;dirty=false;
+  }else if(prof&&!Object.keys(profile).length){profile=prof}
+  $('folderName').textContent='Saving to folder: '+h.name;
+  $('folderName').className='on';
+  fillProfile();
+  render();
+  if(keepCurrent)await sync();
+  msg('Opened '+h.name+': '+posts.length+' post(s) loaded.'+(bad.length?' Skipped (not valid JSON, left untouched): '+bad.join(', ')+'.':''),bad.length?'warn':'ok');
+}
+var chain=Promise.resolve();
+function sync(){
+  chain=chain.then(doSync).catch(function(e){msg('Could not save to the folder: '+e.message,'err')});
+  return chain;
+}
+async function writeFile(d,name,data){
+  var fh=await d.getFileHandle(name,{create:true});
+  var w=await fh.createWritable();
+  await w.write(data);
+  await w.close();
+}
+function usedImages(){
+  var u={};
+  posts.forEach(function(p){if(typeof p.data.image==='string')u[p.data.image]=1});
+  return u;
+}
+async function doSync(){
+  if(!dir)return;
+  var keep={};
+  for(var i=0;i<posts.length;i++){
+    var name=pad(posts[i].n)+'.json';
+    keep[name]=1;
+    await writeFile(contentDir,name,JSON.stringify(posts[i].data,null,2)+'\n');
+  }
+  var stale=[];
+  for await(var e of contentDir.entries()){
+    if(/^\d{4,}\.json$/.test(e[0])&&!keep[e[0]]&&!skipped[e[0]])stale.push(e[0]);
+  }
+  for(var s=0;s<stale.length;s++)await contentDir.removeEntry(stale[s]);
+  var used=usedImages();
+  for(var path in images){
+    if(images[path].pending&&used[path]&&path.indexOf('images/')===0){
+      await writeFile(imagesDir,path.slice(7),images[path].blob);
+      images[path].pending=false;
+    }
+  }
+  var hasProfile=Object.keys(profile).some(function(k){return profile[k]});
+  if(hasProfile)await writeFile(dir,'profile.json',JSON.stringify(profile,null,2)+'\n');
+}
+
+/* ---------- import fallback (Firefox / Safari) ---------- */
+async function importFiles(files){
+  files=Array.prototype.slice.call(files);
+  var loaded=[],imgs={},prof=null,bad=[];
+  for(var i=0;i<files.length;i++){
+    var f=files[i],rel=(f.webkitRelativePath||f.name).split('/').slice(1).join('/');
+    var m=/^content\/(\d{4,})\.json$/.exec(rel);
+    if(m){
+      try{var j=JSON.parse(await f.text());if(!j||typeof j!=='object'||Array.isArray(j))throw 0;loaded.push({id:++tick,n:parseInt(m[1],10),data:j})}catch(e){bad.push(rel)}
+    }else if(rel==='profile.json'){
+      try{prof=JSON.parse(await f.text())}catch(e){}
+    }else if(/^images\/[^/]+$/.test(rel)){
+      imgs[rel]={blob:f,url:URL.createObjectURL(f),pending:false};
+    }
+  }
+  if(posts.length&&!confirm('Replace the posts currently in the editor with the '+loaded.length+' found in this folder?'))return;
+  dir=null;skipped={};imgTaken={};
+  Object.keys(imgs).forEach(function(k){imgTaken[k.slice(7)]=1});
+  posts=loaded.sort(function(a,b){return a.n-b.n});
+  profile=prof||{};images=imgs;ed=null;dirty=false;
+  persistLocal();fillProfile();render();
+  $('folderName').textContent='Imported (not auto-saving): use Download zip to save';
+  $('folderName').className='';
+  msg('Imported '+posts.length+' post(s).'+(bad.length?' Skipped (not valid JSON): '+bad.join(', ')+'.':''),bad.length?'warn':'ok');
+}
+
+/* ---------- zip export (no libraries) ---------- */
+var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){
+  var enc=new TextEncoder(),chunks=[],cen=[],off=0,now=new Date();
+  var dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF;
+  var dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+  files.forEach(function(f){
+    var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,dt,true);lh.setUint16(12,dd,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);
+    lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    chunks.push(new Uint8Array(lh.buffer),nm,f.data);
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+    ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);
+    ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+sz;
+  });
+  var cs=0;cen.forEach(function(c){cs+=c.length});
+  var e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(chunks.concat(cen,[new Uint8Array(e.buffer)]),{type:'application/zip'});
+}
+async function downloadZip(){
+  if(!posts.length){msg('Nothing to download yet.','warn');return}
+  var enc=new TextEncoder(),files=[];
+  if(Object.keys(profile).some(function(k){return profile[k]}))files.push({name:'profile.json',data:enc.encode(JSON.stringify(profile,null,2)+'\n')});
+  posts.forEach(function(p){files.push({name:'content/'+pad(p.n)+'.json',data:enc.encode(JSON.stringify(p.data,null,2)+'\n')})});
+  var used=usedImages(),missing=[];
+  for(var path in used){
+    if(images[path])files.push({name:path,data:new Uint8Array(await images[path].blob.arrayBuffer())});
+    else if(!/^(https?:)?\/\//i.test(path))missing.push(path);
+  }
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(makeZip(files));a.download='my-user-folder.zip';
+  document.body.appendChild(a);a.click();a.remove();
+  msg('Zip downloaded. Unzip it into your folder inside users/ (replace the old content/ and images/ files).'+(missing.length?' Missing images (not included): '+missing.join(', ')+'.':''),missing.length?'warn':'ok');
+}
+
+/* ---------- editor ---------- */
+function imgSrc(p){
+  if(!p)return PLACEHOLDER;
+  if(images[p])return images[p].url;
+  if(/^(https?:)?\/\//i.test(p))return p;
+  return PLACEHOLDER;
+}
+function imgName(file){
+  var m=/^(.*?)(\.[a-z0-9]+)?$/i.exec(file.name);
+  var base=(m[1]||'image').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'image';
+  var ext=(m[2]||'.png').toLowerCase(),nm=base+ext,i=2;
+  while(imgTaken[nm]||(images['images/'+nm]&&images['images/'+nm].blob!==file)){nm=base+'-'+i+ext;i++}
+  return nm;
+}
+function newPost(){
+  if(dirty&&!confirm('Discard your unsaved changes?'))return;
+  ed={id:null,n:null,orig:{},data:{type:'release',title:'',date:today()},image:''};
+  dirty=false;mode='edit';render();
+}
+function selectPost(id){
+  if(dirty&&!(ed&&ed.id===id)&&!confirm('Discard your unsaved changes?'))return;
+  var p=find(id);if(!p)return;
+  ed={id:p.id,n:p.n,orig:p.data,data:clone(p.data),image:typeof p.data.image==='string'?p.data.image:''};
+  dirty=false;mode='edit';render();
+}
+function collect(){
+  var v=function(id){var e=$(id);return e?e.value.trim():''};
+  var lines=function(id){var e=$(id);return e?e.value.split('\n').map(function(x){return x.trim()}).filter(Boolean):[]};
+  var t=v('f_type')||'release',d={};
+  var date=v('f_date'),desc=v('f_desc');
+  d.type=t;d.title=v('f_title');
+  if(t==='release'){
+    if(v('f_version'))d.version=v('f_version');
+    if(v('f_channel'))d.channel=v('f_channel');
+    if(date)d.date=date;
+    if(desc)d.description=desc;
+    var tags=v('f_tags').split(',').map(function(x){return x.trim()}).filter(Boolean);
+    if(tags.length)d.tags=tags;
+    var links=[];
+    Array.prototype.forEach.call(document.querySelectorAll('.lrow'),function(r){
+      var l=r.querySelector('.ll').value.trim(),u=r.querySelector('.lu').value.trim();
+      if(l||u)links.push({label:l,url:u});
+    });
+    d.links=links;
+  }else if(t==='changelog'){
+    if(v('f_version'))d.version=v('f_version');
+    if(date)d.date=date;
+    if(desc)d.description=desc;
+    ['added','changed','fixed'].forEach(function(k){var a=lines('f_'+k);if(a.length)d[k]=a});
+  }else if(t==='screenshot'){
+    if(date)d.date=date;
+    if(ed.image)d.image=ed.image;
+    if(v('f_caption'))d.caption=v('f_caption');
+  }else{
+    if(desc)d.description=desc;
+    d.url=v('f_url');
+    if(date)d.date=date;
+  }
+  Object.keys(ed.orig||{}).forEach(function(k){if(KNOWN.indexOf(k)<0)d[k]=ed.orig[k]});
+  return d;
+}
+function validate(d){
+  var e=[];
+  if(!d.title)e.push('Please give the post a title.');
+  if(d.date&&!/^\d{4}-\d{2}-\d{2}$/.test(d.date))e.push('The date must look like 2026-12-31.');
+  if(d.type==='release'){
+    var ok=(d.links||[]).filter(function(l){return l.url});
+    if(!ok.length)e.push('A release needs at least one download link.');
+    (d.links||[]).forEach(function(l){
+      if(l.url&&!/^https?:\/\//i.test(l.url))e.push('Link addresses must start with https:// ('+l.url+').');
+      if(l.url&&!l.label)e.push('Give every link a label, for example Download.');
+    });
+    d.links=(d.links||[]).filter(function(l){return l.url});
+  }
+  if(d.type==='screenshot'&&!d.image)e.push('Choose an image for the screenshot.');
+  if(d.type==='link'){
+    if(!d.url)e.push('A resource link needs an address.');
+    else if(!/^https?:\/\//i.test(d.url))e.push('The address must start with https://');
+  }
+  return e;
+}
+async function saveEd(){
+  ed.data=collect();
+  var errs=validate(ed.data);
+  if(errs.length){$('formErr').innerHTML='<ul>'+errs.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';return}
+  $('formErr').innerHTML='';
+  var p;
+  if(ed.id){p=find(ed.id);p.data=ed.data}
+  else{p={id:++tick,n:nextN(),data:ed.data};posts.push(p);ed.id=p.id;ed.n=p.n}
+  ed.orig=p.data;
+  dirty=false;persistLocal();
+  render();
+  await sync();
+  msg(dir?'Saved to '+dir.name+'/content/'+pad(p.n)+'.json':'Saved in the editor as post '+pad(p.n)+'. Use Download zip to get the files.','ok');
+}
+async function deletePost(id){
+  var p=find(id);if(!p)return;
+  if(!confirm('Delete post '+pad(p.n)+' "'+(p.data.title||'untitled')+'"?'))return;
+  posts=posts.filter(function(x){return x.id!==id});
+  if(ed&&ed.id===id){ed=null;dirty=false}
+  if($('tidy').checked)tidyNumbers();
+  persistLocal();render();await sync();
+  msg('Deleted.'+(dir?'':' Remember to download the zip again.'),'ok');
+}
+async function dupPost(id){
+  var p=find(id);if(!p)return;
+  var c=clone(p.data);c.title=(c.title||'')+' (copy)';
+  var q={id:++tick,n:nextN(),data:c};posts.push(q);
+  persistLocal();selectPost(q.id);await sync();
+}
+
+/* ---------- rendering ---------- */
+function card(d){
+  var t=d.type,h='';
+  if(t==='release'){
+    h='<article class="item"><div class="when"><b>'+(d.version?'v'+esc(d.version):'')+'</b>'+fmt(d.date)+'</div><div><h3>'+esc(d.title)+(d.channel?'<span class="lab '+esc(d.channel)+'">'+esc(d.channel)+'</span>':'')+'</h3>'+
+      (d.description?'<p>'+esc(d.description)+'</p>':'')+
+      '<div>'+(d.tags||[]).map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join('')+'</div>'+
+      '<div class="acts">'+(d.links||[]).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+safeUrl(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
+  }else if(t==='changelog'){
+    var sec=function(n,a){return a&&a.length?'<h4>'+n+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''};
+    h='<div class="cl"><article class="item"><div class="when"><b>'+(d.version?'v'+esc(d.version):'')+'</b>'+fmt(d.date)+'</div><div><h3>'+esc(d.title)+' <span class="lab">changelog</span></h3>'+(d.description?'<p>'+esc(d.description)+'</p>':'')+sec('Added',d.added)+sec('Changed',d.changed)+sec('Fixed',d.fixed)+'</div></article></div>';
+  }else if(t==='screenshot'){
+    h='<div class="grid"><figure class="shot"><img src="'+safeUrl(imgSrc(d.image))+'" alt=""><span>'+esc(d.title||'')+(d.caption?'<em>'+esc(d.caption)+'</em>':'')+'</span></figure></div>';
+  }else if(t==='link'){
+    h='<div class="res"><a class="r" href="'+safeUrl(d.url)+'" target="_blank" rel="noopener"><b>'+esc(d.title)+'</b><span>'+esc(d.description||'')+'</span></a></div>';
+  }else{
+    h='<p class="empty">This file has no recognised type, so the site will ignore it.</p>';
+  }
+  return h;
+}
+function renderList(){
+  var l=posts.slice().sort(function(a,b){return b.n-a.n});
+  $('list').innerHTML=l.length?l.map(function(p){
+    return '<li class="pi'+(ed&&ed.id===p.id?' on':'')+'"><button class="pick" data-id="'+p.id+'"><span class="num">'+pad(p.n)+'</span><span class="ty">'+esc(p.data.type||'?')+'</span><span class="tt">'+esc(p.data.title||'(untitled)')+'</span><small>'+esc(p.data.date||'no date')+'</small></button>'+
+      '<button class="mini" data-act="dup" data-id="'+p.id+'" title="Duplicate">&#10697;</button><button class="mini" data-act="del" data-id="'+p.id+'" title="Delete">&#10005;</button></li>';
+  }).join(''):'<li class="muted help">No posts yet. Click New post.</li>';
+}
+function opts(list,sel){return list.map(function(o){var v=o[0]!==undefined?o[0]:o,l=o[1]!==undefined?o[1]:o;return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(l)+'</option>'}).join('')}
+function renderForm(){
+  var d=ed.data,t=d.type||'release',h='<div class="panel">';
+  h+='<div class="cols"><label class="f">Type<select id="f_type">'+opts(TYPES,t)+'</select></label><div class="file" style="padding-top:1.6rem">'+(ed.id?'content/'+pad(ed.n)+'.json':'New post will be saved as content/'+pad(nextN())+'.json')+'</div></div>';
+  var tl={release:'Mod / variant name',changelog:'Mod name',screenshot:'Title',link:'Link title'}[t];
+  h+='<label class="f">'+tl+'<input type="text" id="f_title" value="'+esc(d.title)+'"></label>';
+  h+='<div class="cols"><label class="f">Date<input type="date" id="f_date" value="'+esc(d.date||'')+'"></label>';
+  if(t==='release'||t==='changelog')h+='<label class="f">Version <small>(optional)</small><input type="text" id="f_version" value="'+esc(d.version||'')+'" placeholder="1.0.0"></label>';
+  else h+='<div></div>';
+  h+='</div>';
+  if(t==='release'){
+    h+='<label class="f">Channel<select id="f_channel">'+opts([['','(none)'],['stable','stable'],['beta','beta'],['archive','archive']],d.channel||'')+'</select></label>';
+    h+='<label class="f">Description<textarea id="f_desc">'+esc(d.description||'')+'</textarea></label>';
+    h+='<label class="f">Tags <small>(separate with commas)</small><input type="text" id="f_tags" list="tagopts" value="'+esc((d.tags||[]).join(', '))+'" placeholder="optional, gameplay"></label>';
+    h+='<datalist id="tagopts"><option value="optional"><option value="update"><option value="gameplay"><option value="singleplayer"><option value="multiplayer"><option value="textures"><option value="ui"><option value="archived"></datalist>';
+    var ls=(d.links&&d.links.length)?d.links:[{label:'Download',url:''}];
+    h+='<div class="f">Download links <small>(the first one becomes the big button)</small></div>'+ls.map(function(l,i){
+      return '<div class="lrow"><input type="text" class="ll" placeholder="Label" value="'+esc(l.label||'')+'"><input type="text" class="lu" placeholder="https://" value="'+esc(l.url||'')+'"><button class="btn small" data-act="rmlink" data-i="'+i+'" type="button">Remove</button></div>';
+    }).join('')+'<p><button class="btn small" data-act="addlink" type="button">+ Add link</button></p>';
+  }else if(t==='changelog'){
+    h+='<label class="f">Short description <small>(optional)</small><textarea id="f_desc" style="min-height:3rem">'+esc(d.description||'')+'</textarea></label>';
+    [['added','Added'],['changed','Changed'],['fixed','Fixed']].forEach(function(k){
+      h+='<label class="f">'+k[1]+' <small>(one per line, leave empty if none)</small><textarea id="f_'+k[0]+'">'+esc((d[k[0]]||[]).join('\n'))+'</textarea></label>';
+    });
+  }else if(t==='screenshot'){
+    h+='<div class="f">Image <small>(JPG, PNG or WebP, ideally under 2 MB)</small></div><input type="file" id="f_file" accept="image/*">';
+    h+='<img class="thumb" id="f_thumb" alt="" src="'+safeUrl(imgSrc(ed.image))+'"'+(ed.image?'':' hidden')+'><div class="file" id="f_imgname">'+esc(ed.image||'')+'</div>';
+    h+='<label class="f" style="margin-top:.8rem">Caption <small>(optional)</small><input type="text" id="f_caption" value="'+esc(d.caption||'')+'"></label>';
+  }else{
+    h+='<label class="f">Description<textarea id="f_desc" style="min-height:3rem">'+esc(d.description||'')+'</textarea></label>';
+    h+='<label class="f">Address<input type="text" id="f_url" value="'+esc(d.url||'')+'" placeholder="https://"></label>';
+  }
+  h+='<div id="formErr" class="err"></div>';
+  h+='<button class="btn primary" data-act="save" type="button">Save post</button> <button class="btn" data-act="cancel" type="button">Close</button>';
+  h+='<details><summary>Show the JSON this will save</summary><pre id="jsonOut"></pre></details></div>';
+  h+='<div class="panel prev"><h2>Live preview</h2><div id="live"></div></div>';
+  $('pane').innerHTML=h;
+  updateLive();
+}
+function updateLive(){
+  if(!$('live'))return;
+  $('live').innerHTML=card(ed.data);
+  $('jsonOut').textContent=JSON.stringify(ed.data,null,2);
+}
+function renderSite(){
+  var byDate=function(a,b){return (b.data.date||'').localeCompare(a.data.date||'')||b.n-a.n};
+  var all=posts.slice().sort(byDate);
+  var pick=function(t){return all.filter(function(p){return p.data.type===t})};
+  var h='<div class="panel prev"><div class="ugroup"><h2 class="h">'+esc(profile.display||(dir?dir.name:'Your name'))+'</h2>'+(profile.bio?'<p class="bio">'+esc(profile.bio)+'</p>':'')+
+    (profile.url?'<p class="bio"><a href="'+safeUrl(profile.url)+'" target="_blank" rel="noopener">'+esc(profile.urlLabel||profile.url)+'</a></p>':'');
+  all.filter(function(p){return p.data.type==='release'||p.data.type==='changelog'}).forEach(function(p){h+=card(p.data)});
+  var sc=pick('screenshot');
+  if(sc.length)h+='<div class="grid">'+sc.map(function(p){return card(p.data).replace(/^<div class="grid">|<\/div>$/g,'')}).join('')+'</div>';
+  var lk=pick('link');
+  if(lk.length)h+='<div class="res">'+lk.map(function(p){return card(p.data).replace(/^<div class="res">|<\/div>$/g,'')}).join('')+'</div>';
+  if(!all.some(function(p){return /^(release|changelog|screenshot|link)$/.test(p.data.type)}))h+='<p class="empty">Nothing posted yet.</p>';
+  $('pane').innerHTML=h+'</div></div>';
+}
+function render(){
+  renderList();
+  $('tabEdit').setAttribute('aria-selected',mode==='edit');
+  $('tabSite').setAttribute('aria-selected',mode==='site');
+  if(mode==='site')renderSite();
+  else if(ed)renderForm();
+  else $('pane').innerHTML='<div class="panel"><p class="help" style="margin:0">Pick a post from the list to edit it, or click <b>+ New post</b>.</p></div>';
+}
+function fillProfile(){
+  ['display','bio','url','urlLabel'].forEach(function(k){$('p_'+k).value=profile[k]||''});
+}
+
+/* ---------- events ---------- */
+$('btnNew').onclick=newPost;
+$('btnOpen').onclick=openFolder;
+$('btnZip').onclick=downloadZip;
+$('impDir').onchange=function(e){if(e.target.files.length)importFiles(e.target.files);e.target.value=''};
+$('tabEdit').onclick=function(){mode='edit';render()};
+$('tabSite').onclick=function(){mode='site';render()};
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var id=parseInt(b.dataset.id,10);
+  if(b.dataset.act==='del')deletePost(id);
+  else if(b.dataset.act==='dup')dupPost(id);
+  else selectPost(id);
+});
+$('pane').addEventListener('input',function(e){
+  if(!ed||e.target.id==='f_file'||e.target.id==='f_type')return;
+  dirty=true;ed.data=collect();updateLive();
+});
+$('pane').addEventListener('change',function(e){
+  if(!ed)return;
+  if(e.target.id==='f_type'){dirty=true;ed.data=collect();renderForm();return}
+  if(e.target.id==='f_file'&&e.target.files[0]){
+    var f=e.target.files[0];
+    if(!/^image\//.test(f.type)){msg('Please choose an image file.','err');return}
+    if(f.size>3*1024*1024)msg('That image is over 3 MB. Smaller images keep the site fast: consider compressing it.','warn');
+    var nm=imgName(f),path='images/'+nm;
+    images[path]={blob:f,url:URL.createObjectURL(f),pending:true};
+    ed.image=path;dirty=true;
+    var t=$('f_thumb');t.src=images[path].url;t.hidden=false;
+    $('f_imgname').textContent=path;
+    ed.data=collect();updateLive();
+  }
+});
+$('pane').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b||!ed)return;
+  var a=b.dataset.act;
+  if(a==='save')saveEd();
+  else if(a==='cancel'){if(dirty&&!confirm('Discard your unsaved changes?'))return;ed=null;dirty=false;render()}
+  else if(a==='addlink'){ed.data=collect();ed.data.links=(ed.data.links||[]).concat([{label:'',url:''}]);dirty=true;renderForm()}
+  else if(a==='rmlink'){ed.data=collect();ed.data.links.splice(parseInt(b.dataset.i,10),1);dirty=true;renderForm()}
+});
+['display','bio','url','urlLabel'].forEach(function(k){
+  $('p_'+k).addEventListener('input',function(){profile[k]=this.value.trim();persistLocal();if(mode==='site')renderSite()});
+  $('p_'+k).addEventListener('change',function(){sync()});
+});
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+if(!window.showDirectoryPicker){$('btnOpen').hidden=true;$('browserNote').hidden=false}
+restoreLocal();fillProfile();render();
+})();
+</script>
+</body>
+</html>
