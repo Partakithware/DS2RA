@@ -1,0 +1,10 @@
+{
+  "type": "changelog",
+  "title": "Sample Mod",
+  "date": "2026-12-02",
+  "version": "1.0.0",
+  "description": "A sample changelog post with all three sections. Any section you do not need can be deleted.",
+  "added": ["New example feature", "Another new example feature"],
+  "changed": ["Example of something that now works differently"],
+  "fixed": ["Example of a bug that was fixed"]
+}
