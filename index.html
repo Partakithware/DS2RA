@@ -96,6 +96,10 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
 dialog .cap{padding:.8rem 1.1rem;display:flex;gap:1rem;align-items:center}
 dialog .cap div{flex:1}
+.ugroup{margin-bottom:2.5rem}
+.ugroup>h2.h{padding-bottom:.5rem;border-bottom:1px solid var(--accent)}
+.ugroup .bio{margin:0 0 1rem;color:var(--muted);max-width:42rem}
+.ugroup .grid,.ugroup .res{margin-top:1rem}
 [hidden]{display:none!important}
 @media(max-width:820px){.layout{grid-template-columns:1fr}aside{order:-1}.item{grid-template-columns:1fr;gap:.4rem}}
 </style>
@@ -130,7 +134,7 @@ dialog .cap div{flex:1}
   var url=function(u){u=String(u||'');return /^\s*(javascript|data|vbscript):/i.test(u)?'#':esc(u)};
   var fmt=function(d){var x=new Date(d+'T00:00:00');return d&&!isNaN(x)?x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):''};
   var pad=function(n){return ('0000'+n).slice(-4)};
-  var site={},items=[],bad=[],shots=[],cur=0;
+  var site={},items=[],bad=[],shots=[],cur=0,userNames=[],userItems=[],userInfo={};
 
   function get(path){
     return fetch(path,{cache:'no-cache'}).then(function(r){
@@ -152,9 +156,31 @@ dialog .cap div{flex:1}
     if(nx&&Array.isArray(nx.items))nx.items.forEach(function(j){j._n=0;items.push(j)});
     items.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b._n-a._n});
   }
+  // User mods: users/users.json lists the folder names; each folder has content/0001.json upward (same format as the main archive).
+  var userBase=function(u){return 'users/'+encodeURIComponent(u)+'/'};
+  var userPath=function(u,p){p=String(p||'');return /^(https?:)?\/\//i.test(p)?p:userBase(u)+p.replace(/^\/+/,'')};
+  async function loadUsers(){
+    var list=await get('users/users.json');
+    if(list&&!Array.isArray(list))list=list.users;
+    userNames=(Array.isArray(list)?list:[]).filter(function(u){return typeof u==='string'&&u&&!/[\/\\]|^\.+$/.test(u)});
+    await Promise.all(userNames.map(async function(u){
+      var info=await get(userBase(u)+'profile.json');
+      userInfo[u]=info&&typeof info==='object'?info:{};
+      var got=[];
+      for(var start=1;start<10000;start+=25){
+        var names=[];for(var i=0;i<25;i++)names.push(pad(start+i));
+        var res=await Promise.all(names.map(function(n){return get(userBase(u)+'content/'+n+'.json')}));
+        var found=0;
+        res.forEach(function(j,k){if(j&&typeof j==='object'){found++;j._n=start+k;j._u=u;got.push(j)}});
+        if(!found) break;
+      }
+      userItems=userItems.concat(got);
+    }));
+    userItems.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b._n-a._n});
+  }
   var of=function(t){return items.filter(function(i){return i.type===t})};
 
-  var TABS=[['downloads','Downloads','release'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['about','About']];
+  var TABS=[['downloads','Downloads','release'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['users','User Mods'],['about','About']];
 
   function renderDownloads(){
     var list=of('release');
@@ -195,7 +221,40 @@ dialog .cap div{flex:1}
   function renderAbout(){
     $('main').innerHTML='<div class="about"><h2 class="h">About this archive</h2>'+(site.about||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>';
   }
-  var R={downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,about:renderAbout};
+  function renderUsers(){
+    shots=[];
+    if(!userNames.length){$('main').innerHTML='<p class="empty">No user mods yet.</p>';return}
+    $('main').innerHTML=userNames.map(function(u){
+      var mine=userItems.filter(function(i){return i._u===u});
+      var pick=function(t){return mine.filter(function(i){return i.type===t})};
+      var info=userInfo[u]||{};
+      var h='<section class="ugroup"><h2 class="h">'+esc(info.display||u)+'</h2>'+(info.bio?'<p class="bio">'+esc(info.bio)+'</p>':'')+
+        (info.url?'<p class="bio"><a href="'+url(info.url)+'" target="_blank" rel="noopener">'+esc(info.urlLabel||info.url)+'</a></p>':'');
+      mine.filter(function(i){return i.type==='release'||i.type==='changelog'}).forEach(function(r){
+        if(r.type==='release'){
+          h+='<article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+'</div><div><h3>'+esc(r.title)+(r.channel?'<span class="lab '+esc(r.channel)+'">'+esc(r.channel)+'</span>':'')+'</h3>'+
+            (r.description?'<p>'+esc(r.description)+'</p>':'')+
+            '<div>'+(r.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+
+            '<div class="acts">'+(r.links||[]).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
+        }else{
+          h+='<div class="cl"><article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+'</div><div><h3>'+esc(r.title)+' <span class="lab">changelog</span></h3>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+sec('Added',r.added)+sec('Changed',r.changed)+sec('Fixed',r.fixed)+'</div></article></div>';
+        }
+      });
+      var sc=pick('screenshot');
+      if(sc.length){
+        h+='<div class="grid">'+sc.map(function(x){
+          var o={title:x.title,caption:x.caption,image:userPath(u,x.image)};
+          shots.push(o);
+          return '<button class="shot" data-i="'+(shots.length-1)+'"><img loading="lazy" src="'+url(o.image)+'" alt="'+esc(o.caption||o.title||'Screenshot')+'"><span>'+esc(o.title||'')+(o.caption?'<em>'+esc(o.caption)+'</em>':'')+'</span></button>';
+        }).join('')+'</div>';
+      }
+      var lk=pick('link');
+      if(lk.length)h+='<div class="res">'+lk.map(function(x){return '<a class="r" href="'+url(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.title)+'</b><span>'+esc(x.description||'')+'</span></a>'}).join('')+'</div>';
+      if(!mine.some(function(i){return /^(release|changelog|screenshot|link)$/.test(i.type)}))h+='<p class="empty">Nothing posted yet.</p>';
+      return h+'</section>';
+    }).join('');
+  }
+  var R={downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,users:renderUsers,about:renderAbout};
 
   function show(){
     var n=location.hash.slice(1);if(!R[n])n='downloads';
@@ -216,7 +275,8 @@ dialog .cap div{flex:1}
     $('tagline').textContent=site.tagline||'';
     $('dc').href=url(site.discord);$('gh').href=url(site.github);
     await loadContent();
-    $('tabs').innerHTML=TABS.map(function(t){var c=t[2]?of(t[2]).length:null;return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
+    await loadUsers();
+    $('tabs').innerHTML=TABS.map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userItems.filter(function(i){return /^(release|changelog|screenshot|link)$/.test(i.type)}).length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
     $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)location.hash=b.dataset.t});
     window.addEventListener('hashchange',show);
     if(bad.length)$('warn').innerHTML='<div class="note">These files are not valid JSON and were skipped: '+bad.map(esc).join(', ')+'. Check for a missing comma or quote.</div>';
