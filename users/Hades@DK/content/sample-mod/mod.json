@@ -1,0 +1,36 @@
+{
+  "ismod": true,
+  "title": "Sample Mod",
+  "summary": "One short line that appears in the mod list.",
+  "version": "1.0.0",
+  "channel": "stable",
+  "date": "2026-12-02",
+  "tags": ["gameplay", "singleplayer", "sample"],
+  "description": "This is the main description shown on the mod's own page.\n\nLeave a blank line between paragraphs. Replace this sample with a real mod, or delete the whole sample-mod folder.",
+  "links": [
+    { "label": "Download", "url": "https://example.com/sample-mod-1.0.0.zip" },
+    { "label": "Mod page", "url": "https://example.com/sample-mod" }
+  ],
+  "screenshots": [
+    { "image": "images/sample-screenshot-1.jpg", "title": "Sample Screenshot", "caption": "The first screenshot is also the thumbnail in the mod list." },
+    { "image": "images/sample-screenshot-2.jpg", "title": "Second Sample Screenshot", "caption": "Click a screenshot on the site to enlarge it." }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "description": "First release.",
+      "added": ["New example feature", "Another new example feature"],
+      "changed": ["Example of something that now works differently"],
+      "fixed": ["Example of a bug that was fixed"]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-11-20",
+      "added": ["Beta version for testing"]
+    }
+  ],
+  "resources": [
+    { "title": "Sample Resource Link", "description": "A guide, tool or page related to the mod.", "url": "https://example.com/sample-guide" }
+  ]
+}

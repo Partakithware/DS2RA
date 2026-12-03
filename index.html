@@ -96,12 +96,21 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
 dialog .cap{padding:.8rem 1.1rem;display:flex;gap:1rem;align-items:center}
 dialog .cap div{flex:1}
-.ugroup{margin-bottom:2.5rem}
-.ugroup>h2.h{padding-bottom:.5rem;border-bottom:1px solid var(--accent)}
-.ugroup .bio{margin:0 0 1rem;color:var(--muted);max-width:42rem}
-.ugroup .grid,.ugroup .res{margin-top:1rem}
+.mods a.mod{display:grid;grid-template-columns:11rem 1fr;gap:1.25rem;padding:1.1rem 0;border-top:1px solid var(--line);color:var(--text)}
+.mods a.mod:first-child{border-top:0;padding-top:.2rem}
+.mods a.mod:hover{text-decoration:none}
+.mods a.mod:hover h3{color:var(--link)}
+.mods a.mod img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:var(--raised)}
+.mods a.mod h3{margin:0 0 .2rem;font:600 1.2rem var(--serif)}
+.mods a.mod p{margin:0 0 .5rem;color:var(--muted);max-width:42rem}
+.meta{margin-bottom:.5rem;color:var(--muted);font-size:.92rem}
+.back{display:inline-block;margin-bottom:1rem;color:var(--muted)}
+.mod-page h2.title{margin:0 0 .3rem;font:700 1.7rem/1.25 var(--serif)}
+.mod-page .acts.big{margin:.9rem 0 1.4rem}
+.mod-page .desc p{max-width:42rem}
+.mod-page h3.sub{margin:2.2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);font:600 1rem var(--sans);color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:820px){.layout{grid-template-columns:1fr}aside{order:-1}.item{grid-template-columns:1fr;gap:.4rem}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{order:-1}.item{grid-template-columns:1fr;gap:.4rem}.mods a.mod{grid-template-columns:1fr;gap:.6rem}}
 </style>
 </head>
 <body>
@@ -134,7 +143,7 @@ dialog .cap div{flex:1}
   var url=function(u){u=String(u||'');return /^\s*(javascript|data|vbscript):/i.test(u)?'#':esc(u)};
   var fmt=function(d){var x=new Date(d+'T00:00:00');return d&&!isNaN(x)?x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):''};
   var pad=function(n){return ('0000'+n).slice(-4)};
-  var site={},items=[],bad=[],shots=[],cur=0,userNames=[],userItems=[],userInfo={};
+  var site={},items=[],bad=[],shots=[],cur=0,userNames=[],userMods=[],userInfo={};
 
   function get(path){
     return fetch(path,{cache:'no-cache'}).then(function(r){
@@ -156,27 +165,28 @@ dialog .cap div{flex:1}
     if(nx&&Array.isArray(nx.items))nx.items.forEach(function(j){j._n=0;items.push(j)});
     items.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b._n-a._n});
   }
-  // User mods: users/users.json lists the folder names; each folder has content/0001.json upward (same format as the main archive).
+  // User mods: users/users.json lists the user folders. Each user folder has mods.json (the list of its mod folder names)
+  // and content/<mod>/mod.json for every mod. A mod with "ismod": false in its mod.json is hidden.
   var userBase=function(u){return 'users/'+encodeURIComponent(u)+'/'};
-  var userPath=function(u,p){p=String(p||'');return /^(https?:)?\/\//i.test(p)?p:userBase(u)+p.replace(/^\/+/,'')};
+  var okName=function(s){return typeof s==='string'&&s&&!/[\/\\]|^\.+$/.test(s)};
+  var arr=function(a){return Array.isArray(a)?a:[]};
+  var modPath=function(m,p){p=String(p||'');return /^(https?:)?\/\//i.test(p)?p:userBase(m._u)+'content/'+encodeURIComponent(m._f)+'/'+p.replace(/^\/+/,'').split('/').map(encodeURIComponent).join('/')};
   async function loadUsers(){
     var list=await get('users/users.json');
     if(list&&!Array.isArray(list))list=list.users;
-    userNames=(Array.isArray(list)?list:[]).filter(function(u){return typeof u==='string'&&u&&!/[\/\\]|^\.+$/.test(u)});
+    userNames=arr(list).filter(okName);
     await Promise.all(userNames.map(async function(u){
       var info=await get(userBase(u)+'profile.json');
       userInfo[u]=info&&typeof info==='object'?info:{};
-      var got=[];
-      for(var start=1;start<10000;start+=25){
-        var names=[];for(var i=0;i<25;i++)names.push(pad(start+i));
-        var res=await Promise.all(names.map(function(n){return get(userBase(u)+'content/'+n+'.json')}));
-        var found=0;
-        res.forEach(function(j,k){if(j&&typeof j==='object'){found++;j._n=start+k;j._u=u;got.push(j)}});
-        if(!found) break;
-      }
-      userItems=userItems.concat(got);
+      var names=await get(userBase(u)+'mods.json');
+      if(names&&!Array.isArray(names))names=names.mods;
+      names=arr(names).filter(function(f,i,a){return okName(f)&&a.indexOf(f)===i});
+      var got=await Promise.all(names.map(function(f){return get(userBase(u)+'content/'+encodeURIComponent(f)+'/mod.json')}));
+      got.forEach(function(m,i){
+        if(m&&typeof m==='object'&&!Array.isArray(m)&&m.ismod!==false&&m.ismod!=='false'){m._u=u;m._f=names[i];userMods.push(m)}
+      });
     }));
-    userItems.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b._n-a._n});
+    userMods.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||String(a.title||'').localeCompare(String(b.title||''))});
   }
   var of=function(t){return items.filter(function(i){return i.type===t})};
 
@@ -221,44 +231,64 @@ dialog .cap div{flex:1}
   function renderAbout(){
     $('main').innerHTML='<div class="about"><h2 class="h">About this archive</h2>'+(site.about||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>';
   }
+  var who=function(u){return (userInfo[u]&&userInfo[u].display)||u};
+  var tagHtml=function(a){return arr(a).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')};
   function renderUsers(){
     shots=[];
-    if(!userNames.length){$('main').innerHTML='<p class="empty">No user mods yet.</p>';return}
-    $('main').innerHTML=userNames.map(function(u){
-      var mine=userItems.filter(function(i){return i._u===u});
-      var pick=function(t){return mine.filter(function(i){return i.type===t})};
-      var info=userInfo[u]||{};
-      var h='<section class="ugroup"><h2 class="h">'+esc(info.display||u)+'</h2>'+(info.bio?'<p class="bio">'+esc(info.bio)+'</p>':'')+
-        (info.url?'<p class="bio"><a href="'+url(info.url)+'" target="_blank" rel="noopener">'+esc(info.urlLabel||info.url)+'</a></p>':'');
-      mine.filter(function(i){return i.type==='release'||i.type==='changelog'}).forEach(function(r){
-        if(r.type==='release'){
-          h+='<article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+'</div><div><h3>'+esc(r.title)+(r.channel?'<span class="lab '+esc(r.channel)+'">'+esc(r.channel)+'</span>':'')+'</h3>'+
-            (r.description?'<p>'+esc(r.description)+'</p>':'')+
-            '<div>'+(r.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+
-            '<div class="acts">'+(r.links||[]).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
-        }else{
-          h+='<div class="cl"><article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+'</div><div><h3>'+esc(r.title)+' <span class="lab">changelog</span></h3>'+(r.description?'<p>'+esc(r.description)+'</p>':'')+sec('Added',r.added)+sec('Changed',r.changed)+sec('Fixed',r.fixed)+'</div></article></div>';
-        }
-      });
-      var sc=pick('screenshot');
-      if(sc.length){
-        h+='<div class="grid">'+sc.map(function(x){
-          var o={title:x.title,caption:x.caption,image:userPath(u,x.image)};
-          shots.push(o);
-          return '<button class="shot" data-i="'+(shots.length-1)+'"><img loading="lazy" src="'+url(o.image)+'" alt="'+esc(o.caption||o.title||'Screenshot')+'"><span>'+esc(o.title||'')+(o.caption?'<em>'+esc(o.caption)+'</em>':'')+'</span></button>';
-        }).join('')+'</div>';
-      }
-      var lk=pick('link');
-      if(lk.length)h+='<div class="res">'+lk.map(function(x){return '<a class="r" href="'+url(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.title)+'</b><span>'+esc(x.description||'')+'</span></a>'}).join('')+'</div>';
-      if(!mine.some(function(i){return /^(release|changelog|screenshot|link)$/.test(i.type)}))h+='<p class="empty">Nothing posted yet.</p>';
-      return h+'</section>';
-    }).join('');
+    if(!userMods.length){$('main').innerHTML='<p class="empty">No user mods yet.</p>';return}
+    $('main').innerHTML='<input class="search" id="uq" type="search" placeholder="Search user mods" aria-label="Search user mods"><div id="ul"></div>';
+    function draw(){
+      var q=$('uq').value.toLowerCase();
+      var rows=userMods.filter(function(m){return !q||[m.title,m.summary,m.version,m.channel,who(m._u),m._u].concat(arr(m.tags)).join(' ').toLowerCase().indexOf(q)>-1});
+      $('ul').innerHTML=rows.length?'<div class="mods">'+rows.map(function(m){
+        var c=m.cover||(arr(m.screenshots)[0]||{}).image;
+        var s=m.summary||String(m.description||'').replace(/\s+/g,' ').slice(0,160);
+        return '<a class="mod" href="#users/'+encodeURIComponent(m._u)+'/'+encodeURIComponent(m._f)+'"><img loading="lazy" src="'+url(c?modPath(m,c):'images/placeholder.svg')+'" alt=""><div><h3>'+esc(m.title||m._f)+(m.channel?'<span class="lab '+esc(m.channel)+'">'+esc(m.channel)+'</span>':'')+'</h3>'+
+          '<div class="meta">by '+esc(who(m._u))+(m.version?' · v'+esc(m.version):'')+(m.date?' · '+fmt(m.date):'')+'</div>'+(s?'<p>'+esc(s)+'</p>':'')+'<div>'+tagHtml(m.tags)+'</div></div></a>';
+      }).join('')+'</div>':'<p class="empty">Nothing matches that search.</p>';
+    }
+    $('uq').addEventListener('input',draw);draw();
+  }
+  function renderMod(u,f){
+    var m=userMods.filter(function(x){return x._u===u&&x._f===f})[0];
+    var back='<a class="back" href="#users">&larr; All user mods</a>';
+    shots=[];
+    if(!m){$('main').innerHTML=back+'<p class="empty">That mod could not be found. It may have been moved or removed.</p>';return}
+    var info=userInfo[u]||{};
+    var author=info.url?'<a href="'+url(info.url)+'" target="_blank" rel="noopener">'+esc(who(u))+'</a>':esc(who(u));
+    var h=back+'<article class="mod-page"><h2 class="title">'+esc(m.title||f)+(m.channel?'<span class="lab '+esc(m.channel)+'">'+esc(m.channel)+'</span>':'')+'</h2>'+
+      '<div class="meta">by '+author+(m.version?' · v'+esc(m.version):'')+(m.date?' · '+fmt(m.date):'')+'</div>'+
+      '<div>'+tagHtml(m.tags)+'</div>';
+    var ls=arr(m.links).filter(function(l){return l&&l.url});
+    if(ls.length)h+='<div class="acts big">'+ls.map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label||'Link')+'</a>'}).join('')+'</div>';
+    var paras=String(m.description||'').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean);
+    if(paras.length)h+='<div class="desc">'+paras.map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')+'</div>';
+    var sc=arr(m.screenshots).filter(function(s){return s&&s.image});
+    if(sc.length){
+      h+='<h3 class="sub">Screenshots</h3><div class="grid">'+sc.map(function(x){
+        var o={title:x.title,caption:x.caption,image:modPath(m,x.image)};
+        shots.push(o);
+        return '<button class="shot" data-i="'+(shots.length-1)+'"><img loading="lazy" src="'+url(o.image)+'" alt="'+esc(o.caption||o.title||'Screenshot')+'"><span>'+esc(o.title||'')+(o.caption?'<em>'+esc(o.caption)+'</em>':'')+'</span></button>';
+      }).join('')+'</div>';
+    }
+    var cl=arr(m.changelog).filter(function(c){return c&&typeof c==='object'}).map(function(c,i){return{c:c,i:i}})
+      .sort(function(a,b){return (b.c.date||'').localeCompare(a.c.date||'')||a.i-b.i});
+    if(cl.length)h+='<h3 class="sub">Changelog</h3><div class="cl">'+cl.map(function(x){var c=x.c;
+      return '<article class="item"><div class="when"><b>'+(c.version?'v'+esc(c.version):'')+'</b>'+fmt(c.date)+'</div><div>'+(c.title?'<h3>'+esc(c.title)+'</h3>':'')+(c.description?'<p>'+esc(c.description)+'</p>':'')+sec('Added',c.added)+sec('Changed',c.changed)+sec('Fixed',c.fixed)+'</div></article>';
+    }).join('')+'</div>';
+    var rs=arr(m.resources).filter(function(r){return r&&r.url});
+    if(rs.length)h+='<h3 class="sub">More links</h3><div class="res">'+rs.map(function(x){return '<a class="r" href="'+url(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.title||x.url)+'</b><span>'+esc(x.description||'')+'</span></a>'}).join('')+'</div>';
+    $('main').innerHTML=h+'</article>';
   }
   var R={downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,users:renderUsers,about:renderAbout};
 
   function show(){
-    var n=location.hash.slice(1);if(!R[n])n='downloads';
+    var parts=location.hash.slice(1).split('/'),n=parts[0];if(!R[n])n='downloads';
     Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',b.dataset.t===n)});
+    if(n==='users'&&parts.length>=3){
+      var u='',f='';try{u=decodeURIComponent(parts[1]);f=decodeURIComponent(parts.slice(2).join('/'))}catch(e){}
+      renderMod(u,f);window.scrollTo(0,0);return;
+    }
     R[n]();
   }
 
@@ -276,7 +306,7 @@ dialog .cap div{flex:1}
     $('dc').href=url(site.discord);$('gh').href=url(site.github);
     await loadContent();
     await loadUsers();
-    $('tabs').innerHTML=TABS.map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userItems.filter(function(i){return /^(release|changelog|screenshot|link)$/.test(i.type)}).length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
+    $('tabs').innerHTML=TABS.map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userMods.length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
     $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)location.hash=b.dataset.t});
     window.addEventListener('hashchange',show);
     if(bad.length)$('warn').innerHTML='<div class="note">These files are not valid JSON and were skipped: '+bad.map(esc).join(', ')+'. Check for a missing comma or quote.</div>';

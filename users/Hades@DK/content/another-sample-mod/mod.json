@@ -1,0 +1,11 @@
+{
+  "ismod": true,
+  "title": "Another Sample Mod",
+  "summary": "A minimal mod: only a title, version, date and a download link are needed.",
+  "version": "0.1.0",
+  "channel": "beta",
+  "date": "2026-11-25",
+  "links": [
+    { "label": "Download", "url": "https://example.com/another-sample-mod.zip" }
+  ]
+}

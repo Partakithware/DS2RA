@@ -1,0 +1,29 @@
+{
+  "ismod": true,
+  "title": "My Mod",
+  "summary": "One short line shown in the mod list.",
+  "version": "1.0.0",
+  "channel": "stable",
+  "date": "2026-01-01",
+  "tags": ["tag1", "tag2"],
+  "description": "Main description shown on the mod page.\n\nBlank line = new paragraph.",
+  "links": [
+    { "label": "Download", "url": "https://" }
+  ],
+  "screenshots": [
+    { "image": "images/screenshot1.jpg", "title": "Title", "caption": "Optional caption" }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-01-01",
+      "description": "Optional note",
+      "added": ["..."],
+      "changed": ["..."],
+      "fixed": ["..."]
+    }
+  ],
+  "resources": [
+    { "title": "Guide", "description": "Optional", "url": "https://" }
+  ]
+}
