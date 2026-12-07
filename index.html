@@ -218,7 +218,7 @@ dialog .cap div{flex:1}
   function renderGallery(){
     shots=of('screenshot');
     $('main').innerHTML=shots.length?'<div class="grid">'+shots.map(function(s,i){
-      return '<button class="shot" data-i="'+i+'"><img loading="lazy" src="'+url(s.image)+'" alt="'+esc(s.caption||s.title||'Screenshot')+'"><span>'+esc(s.title||'')+(s.caption?'<em>'+esc(s.caption)+'</em>':'')+'</span></button>';
+      return '<button class="shot" data-i="'+i+'"><img loading="lazy" src="'+url(s.thumb||s.image)+'" alt="'+esc(s.caption||s.title||'Screenshot')+'">'+(s.title||s.caption?'<span>'+esc(s.title||'')+(s.caption?'<em>'+esc(s.caption)+'</em>':'')+'</span>':'')+'</button>';
     }).join('')+'</div>':'<p class="empty">No screenshots yet.</p>';
   }
   function renderResources(){
