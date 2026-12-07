@@ -101,123 +101,45 @@ for (const f of [...files].sort((a, b) => Number(b.fileId) - Number(a.fileId))) 
   }
 }
 
-// 3. Gallery images (best effort). The gallery field names are not documented anywhere we can rely on, so we ask the
-// schema what the Mod type offers, build a query from that, and fall back to a list of likely names. If anything
-// fails, the release sync above is unaffected and the screenshots already in nexus.json are kept.
+// 3. Gallery images (best effort). The gallery is not in the GraphQL API; it comes from Nexus's v3 REST API, whose
+// "get mod" endpoint needs no credential for public mods and returns primary_image and gallery_images
+// (see https://api.nexusmods.com/openapi.yaml). If this step fails, the release sync above is unaffected and the
+// screenshots already in nexus.json are kept.
 const warn = m => console.log(`::warning::${m}`);
-const TREF = 'kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name}}}}';
-const fmtType = t => t.kind === 'NON_NULL' ? fmtType(t.ofType) + '!' : t.kind === 'LIST' ? '[' + fmtType(t.ofType) + ']' : t.name;
-const leafOf = t => { while (t && t.ofType) t = t.ofType; return t; };
-const hasList = t => { while (t) { if (t.kind === 'LIST') return true; t = t.ofType; } return false; };
-const needsArg = f => (f.args || []).some(a => a.type && a.type.kind === 'NON_NULL' && a.defaultValue == null);
-
-async function typeFields(name) {
-  const r = await gql(`query{ __type(name:"${name}"){ fields{ name args{ name defaultValue type{ ${TREF} } } type{ ${TREF} } } } }`);
-  if (r.errors || !r.data || !r.data.__type) return null;
-  return r.data.__type.fields;
-}
-
-// Picks which sub-fields to request for an image-like type.
-function pickImageFields(fields) {
-  const ok = fields.filter(f => !needsArg(f) && leafOf(f.type) && leafOf(f.type).kind === 'SCALAR');
-  const names = ok.map(f => f.name);
-  const first = list => list.find(n => names.includes(n));
-  const url = first(['url', 'fullUrl', 'originalUrl', 'imageUrl', 'pictureUrl', 'src', 'full', 'original'])
-    || names.find(n => /url/i.test(n) && !/thumb|blur/i.test(n));
-  if (!url) return null;
-  return {
-    url,
-    thumb: first(['thumbnailLargeUrl', 'thumbnailUrl', 'thumbUrl', 'thumbnail']),
-    title: first(['title', 'caption', 'name', 'description', 'alt'])
-  };
-}
-
-// Looks at the schema and returns candidate selections like { field:'images', nodes:false, pick:{url,thumb,title} }.
-async function discoverCandidates() {
-  const modFields = await typeFields('Mod');
-  if (!modFields) return null;
-  console.log('Mod fields:', modFields.map(f => f.name).join(', '));
-  const rank = f => /gallery/i.test(f.name) ? 0 : /^images?$/i.test(f.name) ? 1 : 2;
-  const cands = modFields
-    .filter(f => /image|gallery|screenshot|picture|media/i.test(f.name) && !needsArg(f) && leafOf(f.type).kind === 'OBJECT')
-    .sort((a, b) => rank(a) - rank(b));
-  const out = [];
-  for (const f of cands) {
-    const tf = await typeFields(leafOf(f.type).name);
-    if (!tf) continue;
-    let nodes = false, elemFields = tf;
-    if (!hasList(f.type)) {
-      const n = tf.find(x => x.name === 'nodes' && hasList(x.type));
-      if (!n) continue;
-      nodes = true;
-      elemFields = (await typeFields(leafOf(n.type).name)) || [];
-    }
-    const pick = pickImageFields(elemFields);
-    console.log(`Image candidate Mod.${f.name}${nodes ? '.nodes' : ''}:`, pick ? JSON.stringify(pick) : 'no usable url field');
-    if (pick) out.push({ field: f.name, nodes, pick });
-  }
-  return out;
-}
-
-const FALLBACKS = [
-  { field: 'images', pick: { url: 'url', thumb: 'thumbnailUrl', title: 'title' } },
-  { field: 'images', pick: { url: 'url', thumb: 'thumbnailUrl' } },
-  { field: 'images', pick: { url: 'url' } },
-  { field: 'galleryImages', pick: { url: 'url', thumb: 'thumbnailUrl' } },
-  { field: 'galleryImages', pick: { url: 'url' } },
-  { field: 'gallery', pick: { url: 'url', thumb: 'thumbnailUrl' } },
-  { field: 'modImages', pick: { url: 'url', thumb: 'thumbnailUrl' } }
-].map(c => ({ nodes: false, ...c }));
-
-async function modArgTypes() {
-  const q = await typeFields('Query');
-  const mod = q && q.find(f => f.name === 'mod');
-  const t = n => { const a = mod && mod.args.find(x => x.name === n); return a ? fmtType(a.type) : 'ID!'; };
-  return { m: t('modId'), g: t('gameId') };
-}
+const V3 = process.env.NEXUS_V3_BASE || 'https://api.nexusmods.com/v3';
 
 async function fetchGallery() {
-  let cands = null;
-  try { cands = await discoverCandidates(); } catch (e) { console.warn('Schema lookup failed:', e.message); }
-  if (!cands || !cands.length) {
-    console.warn('Using fallback gallery field names (schema lookup gave nothing).');
-    cands = FALLBACKS;
-  }
-  const types = await modArgTypes();
-  const val = (type, v) => /Int/.test(type) ? Number(v) : String(v);
-  const vars = { m: val(types.m, MOD_ID), g: val(types.g, gameId) };
-  for (const c of cands) {
-    const sub = [c.pick.url, c.pick.thumb, c.pick.title].filter(Boolean).join(' ');
-    const sel = `${c.field}{ ${c.nodes ? 'nodes{ ' + sub + ' }' : sub} }`;
-    for (const primary of ['pictureUrl thumbnailUrl', '']) {
-      const res = await gql(`query($m:${types.m},$g:${types.g}){ mod(modId:$m, gameId:$g){ ${primary} ${sel} } }`, vars);
-      if (res.errors || !res.data || !res.data.mod) continue;
-      const m = res.data.mod;
-      let list = m[c.field];
-      if (c.nodes && list) list = list.nodes;
-      if (!Array.isArray(list) || !list.length) continue;
-      console.log(`Gallery found via Mod.${c.field}: ${list.length} image(s)`);
-      const imgs = list.map(i => ({
-        image: i && i[c.pick.url],
-        thumb: i && c.pick.thumb ? i[c.pick.thumb] : '',
-        title: i && c.pick.title ? oneLine(i[c.pick.title]) : ''
-      })).filter(i => typeof i.image === 'string' && /^https?:\/\//.test(i.image));
-      // The mod's main picture goes first when the gallery does not already include it.
-      const base = u => String(u || '').split('?')[0].split('/').pop();
-      if (m.pictureUrl && /^https?:\/\//.test(m.pictureUrl) && !imgs.some(i => base(i.image) === base(m.pictureUrl))) {
-        imgs.unshift({ image: m.pictureUrl, thumb: m.thumbnailUrl || '', title: '' });
-      }
-      const seenImg = new Set();
-      return imgs.filter(i => !seenImg.has(i.image) && seenImg.add(i.image)).map(i => {
-        const o = { type: 'screenshot' };
-        if (i.title) o.title = i.title;
-        o.image = i.image;
-        if (i.thumb && /^https?:\/\//.test(i.thumb)) o.thumb = i.thumb;
-        return o;
-      });
-    }
-  }
-  return [];
+  const headers = {
+    accept: 'application/json',
+    'Application-Name': 'DS2RA',
+    'Application-Version': '1.0.0',
+    'User-Agent': 'DS2RA-Archive/1.0.0 (+https://github.com/Partakithware/DS2RA)'
+  };
+  if (process.env.NEXUS_API_KEY) headers.apikey = process.env.NEXUS_API_KEY; // optional; not needed for public mods
+  const r = await fetch(`${V3}/games/${DOMAIN}/mods/${MOD_ID}`, { headers });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`v3 mod request returned HTTP ${r.status}: ${text.slice(0, 200)}`);
+  let body; try { body = JSON.parse(text); } catch { throw new Error('v3 mod response was not JSON: ' + text.slice(0, 200)); }
+  const mod = body && body.data;
+  if (!mod) throw new Error('v3 mod response had no data field');
+  console.log(`v3 mod "${mod.name}": ${(mod.gallery_images || []).length} gallery image(s), primary image ${mod.primary_image ? 'yes' : 'no'}`);
+
+  const ok = u => typeof u === 'string' && /^https?:\/\//.test(u);
+  const pick = i => ({ image: i.url, thumb: ok(i.large_thumbnail_url) ? i.large_thumbnail_url : i.thumbnail_url });
+  const imgs = (mod.gallery_images || []).filter(i => i && ok(i.url)).map(i => ({ ...pick(i), title: oneLine(i.title) }));
+  // The mod's main picture goes first when the gallery does not already include it.
+  const base = u => String(u || '').split('?')[0].split('/').pop();
+  const pri = mod.primary_image;
+  if (pri && ok(pri.url) && !imgs.some(i => base(i.image) === base(pri.url))) imgs.unshift({ ...pick(pri), title: '' });
+
+  const seenImg = new Set();
+  return imgs.filter(i => !seenImg.has(i.image) && seenImg.add(i.image)).map(i => {
+    const o = { type: 'screenshot' };
+    if (i.title) o.title = i.title;
+    o.image = i.image;
+    if (ok(i.thumb)) o.thumb = i.thumb;
+    return o;
+  });
 }
 
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'nexus.json');
