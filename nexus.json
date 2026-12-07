@@ -750,6 +750,54 @@
       "changed": [
         "I've done more than what I listed on the mod description page. I may list it all out later."
       ]
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Multiplayer Menu",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1791002832-2009520735.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1791002832-2009520735.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Difficulty Selection",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1790051811-1573359696.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1790051811-1573359696.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Display Modes",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1790051816-1083928126.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1790051816-1083928126.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Resolution Options",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1790051821-833633909.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1790051821-833633909.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Character Creation",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1791668225-392038225.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1791668225-392038225.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Gameplay",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1791668226-1710254513.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1791668226-1710254513.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Inventory Icons",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1791668230-80259802.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1791668230-80259802.jpg"
+    },
+    {
+      "type": "screenshot",
+      "title": "4K Upscaled Menu",
+      "image": "https://staticdelivery.nexusmods.com/mods/2078/images/183/183-1791668230-957590741.jpg",
+      "thumb": "https://images.nexusmods.com/mod-images/2078/t/large/18/183/183-1791668230-957590741.jpg"
     }
   ]
 }
