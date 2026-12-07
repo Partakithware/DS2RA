@@ -3,13 +3,101 @@
   "items": [
     {
       "type": "release",
+      "title": "Autocast Expansion",
+      "version": "0.6.7",
+      "channel": "stable",
+      "date": "2026-12-07",
+      "description": "TL;DR - Download this for 0.6.7 and above An optional add-on for Dungeon Siege II Remastered that turns the spellbook's four reserve slots (7-10) into autocast slots.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=982"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled Broken World UI Textures",
+      "version": "0.6.7",
+      "channel": "stable",
+      "date": "2026-12-07",
+      "description": "TL;DR - Download this for 0.6.7 and above AI Upscaled Broken World UI and Menu Textures for Broken World Remastered 0.6.0: the interface, menu, icon and map art Broken World adds or changes, and the minimap of its new world, at 4x.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=981"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "AI Upscaled UI Textures",
+      "version": "0.6.7",
+      "channel": "stable",
+      "date": "2026-12-07",
+      "description": "TL;DR - Download this for 0.6.7 and above AI Upscaled UI and Menu Textures for Dungeon Siege 2 Remastered 0.6.7: the interface and menu textures, map icons and the minimap / Tab map at 4x, upscaled with Real-ESRGAN.",
+      "tags": [
+        "optional",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=980"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
+      "title": "Dungeon Siege 2 Remastered Python Core",
+      "version": "0.6.7",
+      "channel": "stable",
+      "date": "2026-12-07",
+      "description": "Dungeon Siege 2 Remastered 0.6.7, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
+      "tags": [
+        "main",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=979"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
       "title": "Dungeon Siege 2 Remastered Python Core",
       "version": "0.6.6",
-      "channel": "stable",
+      "channel": "archive",
       "date": "2026-11-20",
       "description": "Dungeon Siege 2 Remastered 0.6.6, the remaster with multiplayer and an adaptive menu, now with Broken World Remastered for the English Broken World. HD UI Textures are now 2 of 4 optional HD Texture downloads, one for DS2 and one for Broken World.",
       "tags": [
-        "main",
+        "archived",
         "nexus"
       ],
       "links": [
@@ -177,11 +265,11 @@
       "type": "release",
       "title": "AI Upscaled Broken World UI Textures",
       "version": "0.6.0",
-      "channel": "stable",
+      "channel": "archive",
       "date": "2026-11-14",
       "description": "AI Upscaled Broken World UI and Menu Textures for Broken World Remastered 0.6.0: the interface, menu, icon and map art Broken World adds or changes, and the minimap of its new world, at 4x.",
       "tags": [
-        "optional",
+        "archived",
         "nexus"
       ],
       "links": [
@@ -199,11 +287,11 @@
       "type": "release",
       "title": "AI Upscaled UI Textures",
       "version": "0.6.0",
-      "channel": "stable",
+      "channel": "archive",
       "date": "2026-11-13",
       "description": "AI Upscaled UI and Menu Textures for Dungeon Siege 2 Remastered 0.6.0: the interface and menu textures, map icons and the minimap / Tab map at 4x, upscaled with Real-ESRGAN.",
       "tags": [
-        "optional",
+        "archived",
         "nexus"
       ],
       "links": [
@@ -393,11 +481,11 @@
       "type": "release",
       "title": "Autocast Expansion",
       "version": "0.5.0",
-      "channel": "stable",
+      "channel": "archive",
       "date": "2026-10-18",
       "description": "An optional add-on for Dungeon Siege II Remastered that turns the spellbook's four reserve slots (7-10) into autocast slots. It shows one \"Autocast Spells\" heading over slots 5-10 instead of separate \"Autocast Spells\" and \"Reserve Spells\" headings.",
       "tags": [
-        "optional",
+        "archived",
         "nexus"
       ],
       "links": [
