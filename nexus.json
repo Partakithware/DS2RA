@@ -629,7 +629,7 @@
       "type": "release",
       "title": "Dungeon Siege 2 Remastered - 0.2.0 - Python Patch",
       "version": "0.2.0",
-      "channel": "stable",
+      "channel": "archive",
       "date": "2026-09-24",
       "description": "",
       "tags": [
@@ -651,7 +651,7 @@
       "type": "release",
       "title": "Dungeon Siege 2 Remastered - Patch 0.1.0",
       "version": "0.1.0",
-      "channel": "stable",
+      "channel": "archive",
       "date": "2026-09-22",
       "description": "",
       "tags": [
