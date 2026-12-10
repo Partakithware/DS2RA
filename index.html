@@ -79,6 +79,57 @@ h2.h{margin:0 0 1rem;font:600 1.1rem var(--sans)}
 .cl .tools{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}
 .cl .tools .search{margin:0;flex:1}
 
+/* Downloads: Nexus-style sections */
+.dls{margin:0 0 2.2rem}
+.dh{display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem;padding-bottom:.5rem;border-bottom:2px solid var(--line);font:600 1.05rem var(--sans);letter-spacing:.02em}
+.dh .sp{flex:1}
+.dls .hint{margin:.4rem 0 .6rem;color:var(--muted);font-size:.9rem}
+.dls .item:first-of-type{border-top:0}
+.ag{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:.5rem 0}
+.ag>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;padding:.7rem 1rem;cursor:pointer;list-style:none}
+.ag>summary::-webkit-details-marker{display:none}
+.ag>summary::before{content:"\25B8";color:var(--link);transition:transform .15s}
+.ag[open]>summary::before{transform:rotate(90deg)}
+.ag>summary b{font-weight:600}
+.ag>summary .m{color:var(--muted);font-size:.9rem}
+.ag>summary .nm{flex-basis:100%;padding-left:1.2rem;color:var(--muted);font-size:.85rem}
+.ag>div{padding:0 1rem .4rem}
+.ag .item{grid-template-columns:7rem 1fr;padding:1rem 0}
+.ag .item:first-of-type{border-top:1px solid var(--line);padding-top:1rem}
+.lab.removed{color:var(--warn)}
+
+/* Installation tab */
+.ins h2.title{margin:0 0 .3rem;font:700 1.7rem/1.25 var(--serif)}
+.ins .meta{color:var(--muted);margin:0 0 1.3rem}
+.ins h3.sh{display:flex;align-items:center;gap:.6rem;margin:2.2rem 0 .8rem;font:600 1.05rem var(--sans)}
+.ins h3.sh .sp{flex:1}
+.ins .card{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:1.1rem 1.3rem}
+.ins .card.main{border-top:3px solid var(--accent)}
+.ins .ch{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-bottom:.4rem}
+.ins .ch h4{flex:1;margin:0;font:600 1.2rem var(--serif)}
+.ins .intro{color:var(--muted);margin:.2rem 0 .6rem}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps>li{display:grid;grid-template-columns:2rem 1fr;gap:.9rem;padding:.8rem 0;border-top:1px solid var(--line)}
+ol.steps>li:first-child{border-top:0}
+ol.steps .num{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:.9rem}
+.card.opt ol.steps .num{background:var(--raised);border:1px solid var(--line);color:var(--text)}
+ol.steps .tx{padding-top:.2rem;min-width:0;overflow-wrap:anywhere}
+ol.steps .sub{margin:.55rem 0 0;padding:.5rem .8rem;border-left:3px solid var(--warn);border-radius:0 6px 6px 0;background:var(--raised);color:var(--muted);font-size:.92rem}
+.ins code{padding:.05rem .35rem;border:1px solid var(--line);border-radius:4px;background:var(--raised);font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);white-space:normal}
+.ins .good{margin-top:1rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:0 8px 8px 0;background:var(--surface)}
+.ins .good h4{margin:0 0 .4rem;font:600 .95rem var(--sans);color:var(--ok)}
+.ins .good p{margin:.3rem 0;color:var(--muted)}
+.ins details.opt{padding:0;margin:.6rem 0}
+details.opt>summary{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.2rem;cursor:pointer;list-style:none}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary::before{content:"\25B8";color:var(--link);transition:transform .15s}
+details.opt[open]>summary::before{transform:rotate(90deg)}
+details.opt>summary b{flex:1;font:600 1.05rem var(--serif)}
+details.opt>summary .m{color:var(--muted);font-size:.85rem}
+details.opt .ob{padding:0 1.2rem 1rem}
+details.opt .acts{margin:.2rem 0 .6rem}
+.ins .src{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
 .ov .meta{margin:0 0 .2rem}
 .ov h2.title{margin:0 0 .3rem;font:700 1.7rem/1.25 var(--serif)}
 .ov .acts{margin:.9rem 0 1.6rem}
@@ -144,7 +195,7 @@ dialog .cap div{flex:1}
 .mod-page .desc p{max-width:42rem}
 .mod-page h3.sub{margin:2.2rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);font:600 1rem var(--sans);color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:820px){.layout{grid-template-columns:1fr}aside{order:-1}.item{grid-template-columns:1fr;gap:.4rem}.mods a.mod{grid-template-columns:1fr;gap:.6rem}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{order:-1}.item,.ag .item{grid-template-columns:1fr;gap:.4rem}ol.steps>li{grid-template-columns:1.9rem 1fr;gap:.7rem}.mods a.mod{grid-template-columns:1fr;gap:.6rem}}
 </style>
 </head>
 <body>
@@ -250,10 +301,20 @@ dialog .cap div{flex:1}
     return out;
   }
 
+  // Nexus's GraphQL API returns the description with HTML entities (&#92; for a backslash, &amp; ...). Decode them
+  // to plain characters; bbcode() escapes everything again before it builds any HTML.
+  function decodeEnt(t){
+    return String(t).replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi,function(m,e){
+      e=e.toLowerCase();
+      if(e.charAt(0)==='#'){var n=e.charAt(1)==='x'?parseInt(e.slice(2),16):parseInt(e.slice(1),10);return n>0&&n<0x110000?String.fromCodePoint(n):m}
+      return {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '}[e];
+    });
+  }
+
   // Nexus mod descriptions are BBCode. The text is HTML-escaped first, then a fixed set of tags becomes HTML;
   // unknown tags stay as plain text and links/images must be http(s).
   function bbcode(raw){
-    var normalized = String(raw||'').replace(/\r\n?/g,'\n').replace(/<br\s*\/?>/gi,'\n');
+    var normalized = decodeEnt(String(raw||'').replace(/\r\n?/g,'\n').replace(/(?:\n[ \t]*)?<br\s*\/?>(?:[ \t]*\n)?/gi,'\n'));
     var s = esc(normalized);
     var link=function(u){u=String(u||'').replace(/&quot;|&#39;/g,'').trim().replace(/&amp;/g,'&');return /^https?:\/\//i.test(u)?esc(u):''};
     s=s.replace(/\[img(?:=[^\]]*)?\]\s*([^\[\]]*?)\s*\[\/img\]/gi,function(m,u){u=link(u);return u?'<img class="bb-img" loading="lazy" src="'+u+'" alt="">':''});
@@ -345,23 +406,144 @@ dialog .cap div{flex:1}
   var of=function(t){return items.filter(function(i){return i.type===t})};
 
   var desc=function(){return of('description')[0]||null};
-  var TABS=[['overview','Overview'],['downloads','Downloads','release'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['users','User Mods'],['about','About']];
+  var TABS=[['overview','Overview'],['downloads','Downloads','release'],['install','Installation'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['users','User Mods'],['about','About']];
 
+  // Downloads are grouped like the Files tab on Nexus. The category comes from the file's Nexus category (its first
+  // tag) or, for posts in content/, from channel/tags. Archived, old and removed files all go to "Archived files".
+  var DLCATS=[['main','Main files'],['optional','Optional files'],['update','Update files'],['misc','Miscellaneous files']];
+  function catOf(r){
+    var t=arr(r.tags).map(function(x){return String(x).toLowerCase()}),c=String(r.category||'').toLowerCase().replace(/_/g,' ');
+    var has=function(k){return c===k||t.indexOf(k)>-1};
+    if(r.channel==='archive'||has('archived')||has('old version')||has('removed')||has('deleted'))return 'archive';
+    if(has('optional'))return 'optional';
+    if(has('update'))return 'update';
+    if(has('miscellaneous')||has('misc'))return 'misc';
+    return 'main';
+  }
+  function verCmp(a,b){ // newest first
+    var x=String(a||'').match(/\d+/g)||[],y=String(b||'').match(/\d+/g)||[];
+    for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+y[i]||0)-(+x[i]||0);if(d)return d}
+    return 0;
+  }
+  function relCmp(a,b){return verCmp(a.version,b.version)||String(b.date||'').localeCompare(String(a.date||''))||String(a.title||'').localeCompare(String(b.title||''))}
+  function mainFile(){return of('release').filter(function(r){return catOf(r)==='main'}).sort(relCmp)[0]||null}
+  function relRow(r,latest){
+    var t=arr(r.tags).filter(function(x){x=String(x).toLowerCase();return ['nexus','main','optional','update','miscellaneous','archived','old version','removed'].indexOf(x)<0});
+    var removed=arr(r.tags).some(function(x){return /^(removed|deleted)$/i.test(x)});
+    return '<article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+(latest?'<br><span class="latest">Latest</span>':'')+'</div><div><h3>'+esc(r.title)+
+      (removed?'<span class="lab removed">Removed from Nexus</span>':'')+'</h3>'+
+      (r.description?'<p>'+esc(r.description)+'</p>':'')+
+      (t.length?'<div>'+t.map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join('')+'</div>':'')+
+      '<div class="acts">'+arr(r.links).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
+  }
   function renderDownloads(){
-    var list=of('release');
-    var h='<input class="search" id="q" type="search" placeholder="Search downloads" aria-label="Search downloads"><div id="dl"></div>';
-    $('main').innerHTML=h;
+    var list=of('release').slice().sort(relCmp),top=mainFile();
+    $('main').innerHTML='<input class="search" id="q" type="search" placeholder="Search downloads" aria-label="Search downloads"><div id="dl"></div>';
+    var all=false;
     function draw(){
-      var q=$('q').value.toLowerCase();
+      var q=$('q').value.toLowerCase().trim();
       var rows=list.filter(function(r){return !q||[r.title,r.version,r.channel,r.description].concat(r.tags||[]).join(' ').toLowerCase().indexOf(q)>-1});
-      $('dl').innerHTML=rows.length?rows.map(function(r){
-        return '<article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+(r===list[0]?'<br><span class="latest">Latest</span>':'')+'</div><div><h3>'+esc(r.title)+(r.channel?'<span class="lab '+esc(r.channel)+'">'+esc(r.channel)+'</span>':'')+'</h3>'+
-          (r.description?'<p>'+esc(r.description)+'</p>':'')+
-          '<div>'+(r.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+
-          '<div class="acts">'+(r.links||[]).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
-      }).join(''):'<p class="empty">'+(list.length?'Nothing matches that search.':'No downloads posted yet.')+'</p>';
+      var h='';
+      DLCATS.forEach(function(c){
+        var l=rows.filter(function(r){return catOf(r)===c[0]});
+        if(l.length)h+='<section class="dls"><h2 class="dh">'+c[1]+'<span class="n">'+l.length+'</span></h2>'+l.map(function(r){return relRow(r,r===top)}).join('')+'</section>';
+      });
+      var ar=rows.filter(function(r){return catOf(r)==='archive'});
+      if(ar.length){
+        var groups=[],by={};
+        ar.forEach(function(r){var v=r.version||'other';if(!by[v]){by[v]=[];groups.push(v)}by[v].push(r)});
+        h+='<section class="dls"><h2 class="dh">Archived files<span class="n">'+ar.length+'</span><span class="sp"></span><button class="btn" id="ax" type="button">'+(all?'Collapse all':'Expand all')+'</button></h2>'+
+          '<p class="hint">Older and replaced files, kept for reference. Use the files above unless you need a specific older version.</p>'+
+          groups.map(function(v){
+            var g=by[v],d=g.map(function(r){return r.date||''}).sort().pop();
+            return '<details class="ag"'+(all||q?' open':'')+'><summary><b>'+(v==='other'?'Other':'v'+esc(v))+'</b><span class="m">'+fmt(d)+' · '+g.length+(g.length===1?' file':' files')+'</span>'+
+              '<span class="nm">'+g.map(function(r){return esc(r.title)}).join(' · ')+'</span></summary><div>'+g.map(function(r){return relRow(r,false)}).join('')+'</div></details>';
+          }).join('')+'</section>';
+      }
+      $('dl').innerHTML=h||'<p class="empty">'+(list.length?'Nothing matches that search.':'No downloads posted yet.')+'</p>';
+      var ax=$('ax');if(ax)ax.addEventListener('click',function(){all=!all;draw()});
     }
     $('q').addEventListener('input',draw);draw();
+  }
+
+  // Installation tab: the "Installation instructions" part of the Nexus description, up to the "Main features" heading.
+  function installGuide(){
+    var d=desc();if(!d)return null;
+    var lines=decodeEnt(String(d.bbcode||d.description||'').replace(/\r\n?/g,'\n').replace(/(?:\n[ \t]*)?<br\s*\/?>(?:[ \t]*\n)?/gi,'\n')).split('\n');
+    var plain=function(l){return l.replace(/\[\/?(?:[a-z]+|\*)(?:=[^\]]*)?\]/gi,'').trim()};
+    var start=-1,end=lines.length,i;
+    for(i=0;i<lines.length;i++){
+      var p=plain(lines[i]);
+      if(start<0){if(/^installation instructions:?$/i.test(p))start=i}
+      else if(/^main features\b/i.test(p)&&p.length<40){end=i;break}
+    }
+    if(start<0)return null;
+    var strip=function(l){return l.replace(/^((?:\s*\[[^\]]*\])*)\s*(?:\d+[.)]|[-\u2022*])\s+/,'$1')};
+    var main={title:'Install the remaster',main:true,intro:[],steps:[]},groups=[main],notes=[],g=main,blank=false;
+    for(i=start+1;i<end;i++){
+      var raw=lines[i],p=plain(raw);
+      if(!p){blank=true;continue}
+      var bold=/^\s*(?:\[[^\]]*\]\s*)*\[b\][\s\S]*\[\/b\](?:\s*\[[^\]]*\])*\s*$/i.test(raw)&&!/^\d/.test(p)&&p.length<90;
+      if(/^optional\s*:/i.test(p)||bold){
+        g={title:p.replace(/^optional\s*:\s*/i,''),main:false,intro:[],steps:[]};groups.push(g);blank=false;continue;
+      }
+      var m=/^(\d+)[.)]\s+/.exec(p);
+      if(m){g.steps.push({n:+m[1],text:strip(raw),subs:[]});blank=false;continue}
+      var last=g.steps[g.steps.length-1];
+      if(last&&!blank){last.subs.push(/^[-\u2022*]\s+/.test(p)?strip(raw):raw);continue}
+      if(!g.steps.length)g.intro.push(raw);else notes.push(strip(raw));
+      blank=false;
+    }
+    groups=groups.filter(function(x){return x.steps.length||x.intro.length});
+    return groups.length?{groups:groups,notes:notes,src:d.url||site.nexus||''}:null;
+  }
+  // File names, commands and settings in the steps are shown as code.
+  function codeify(html){
+    return html.split(/(<[^>]+>)/).map(function(part){
+      if(part.charAt(0)==='<')return part;
+      return part.replace(/([A-Za-z0-9_*\-]+(?:\.[A-Za-z0-9_*\-]+)*\.(?:py|exe|ini|ds2res|dll|txt|patch|zip|bat))(?![A-Za-z0-9])/g,'<code>$1</code>')
+        .replace(/\b(py -3 )<code>/g,'<code>$1').replace(/\b([A-Z][A-Za-z]+=\d*)/g,'<code>$1</code>');
+    }).join('');
+  }
+  function inl(t){return codeify(bbcode(t))}
+  // Download buttons for a set of steps: the main file, or the current files whose names best match the heading.
+  function filesFor(g){
+    if(g.main){var mf=mainFile();return mf?[mf]:[]}
+    var words=function(t){return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(w){return w&&!/^(and|the|of|for|to|\d+)$/.test(w)})};
+    var gw=words(g.title),best=0,hits=[];
+    of('release').filter(function(r){var c=catOf(r);return c!=='archive'&&c!=='main'}).forEach(function(r){
+      var rw=words(r.title),inter=gw.filter(function(w){return rw.indexOf(w)>-1}).length;
+      var union=gw.concat(rw.filter(function(w){return gw.indexOf(w)<0})).length,score=union?inter/union:0;
+      if(inter===gw.length||score>=0.75){if(score>best+0.001){best=score;hits=[r]}else if(Math.abs(score-best)<=0.001)hits.push(r)}
+    });
+    return hits;
+  }
+  function fileBtns(l,primary){
+    return l.map(function(r,i){var lk=arr(r.links)[0];return lk?'<a class="btn'+(primary&&!i?' primary':'')+'" href="'+url(lk.url)+'" target="_blank" rel="noopener">Download '+esc(r.title)+(r.version?' v'+esc(r.version):'')+'</a>':''}).join('');
+  }
+  function stepsHtml(g){
+    return (g.intro.length?'<div class="intro">'+g.intro.map(inl).join('<br>')+'</div>':'')+
+      '<ol class="steps">'+g.steps.map(function(s){
+        return '<li><span class="num">'+s.n+'</span><div class="tx">'+inl(s.text)+s.subs.map(function(x){return '<div class="sub">'+inl(x)+'</div>'}).join('')+'</div></li>';
+      }).join('')+'</ol>';
+  }
+  function renderInstall(){
+    var ig=installGuide();
+    if(!ig){$('main').innerHTML='<p class="empty">No installation instructions were found in the mod description on Nexus.</p>';return}
+    var main=ig.groups[0].main?ig.groups[0]:null,opts=ig.groups.filter(function(g){return !g.main}),all=false;
+    var h='<div class="ins"><h2 class="title">Installation</h2><p class="meta">Step-by-step instructions from the mod\'s Nexus page.</p>';
+    if(main)h+='<div class="card main"><div class="ch"><h4>'+esc(main.title)+'</h4><div class="acts" style="margin:0">'+fileBtns(filesFor(main),true)+'</div></div>'+stepsHtml(main)+'</div>';
+    if(ig.notes.length)h+='<div class="good"><h4>Good to know</h4>'+ig.notes.map(function(n){return '<p>'+inl(n)+'</p>'}).join('')+'</div>';
+    if(opts.length)h+='<h3 class="sh">Optional add-ons<span class="n">'+opts.length+'</span><span class="sp"></span><button class="btn" id="ix" type="button">Expand all</button></h3>'+
+      opts.map(function(g){
+        var f=filesFor(g);
+        return '<details class="card opt"><summary><b>'+esc(g.title)+'</b><span class="m">'+g.steps.length+(g.steps.length===1?' step':' steps')+'</span></summary><div class="ob">'+
+          (f.length?'<div class="acts">'+fileBtns(f,false)+'</div>':'')+stepsHtml(g)+'</div></details>';
+      }).join('');
+    h+=(ig.src?'<p class="src">These instructions are synced from the mod\'s <a href="'+url(ig.src)+'" target="_blank" rel="noopener">Nexus Mods page</a>.</p>':'')+'</div>';
+    $('main').innerHTML=h;
+    var ix=$('ix');
+    if(ix)ix.addEventListener('click',function(){all=!all;ix.textContent=all?'Collapse all':'Expand all';document.querySelectorAll('details.opt').forEach(function(d){d.open=all})});
   }
   function sec(t,a){return a&&a.length?'<h4>'+t+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
   // Paragraphs and bullet lists parsed from CHANGELOG.txt.
@@ -401,7 +583,7 @@ dialog .cap div{flex:1}
     var src=d.url||site.nexus||'';
     $('main').innerHTML='<article class="ov"><h2 class="title">'+esc(d.title||site.name||'')+'</h2>'+
       '<div class="meta">'+(d.author?'by '+esc(d.author):'')+(d.version?(d.author?' · ':'')+'v'+esc(d.version):'')+'</div>'+
-      '<div class="acts"><a class="btn primary" href="#downloads">Downloads</a>'+(src?'<a class="btn" href="'+url(src)+'" target="_blank" rel="noopener">View on Nexus Mods</a>':'')+'<a class="btn" href="#changelog">Changelog</a></div>'+
+      '<div class="acts"><a class="btn primary" href="#downloads">Downloads</a>'+(installGuide()?'<a class="btn" href="#install">Installation</a>':'')+(src?'<a class="btn" href="'+url(src)+'" target="_blank" rel="noopener">View on Nexus Mods</a>':'')+'<a class="btn" href="#changelog">Changelog</a></div>'+
       '<div class="bb">'+bbcode(d.bbcode||d.description||'')+'</div>'+
       (src?'<p class="src">This description is synced from the mod\'s <a href="'+url(src)+'" target="_blank" rel="noopener">Nexus Mods page</a>.</p>':'')+'</article>';
   }
@@ -470,7 +652,7 @@ dialog .cap div{flex:1}
     if(rs.length)h+='<h3 class="sub">More links</h3><div class="res">'+rs.map(function(x){return '<a class="r" href="'+url(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.title||x.url)+'</b><span>'+esc(x.description||'')+'</span></a>'}).join('')+'</div>';
     $('main').innerHTML=h+'</article>';
   }
-  var R={overview:renderOverview,downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,users:renderUsers,about:renderAbout};
+  var R={overview:renderOverview,downloads:renderDownloads,install:renderInstall,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,users:renderUsers,about:renderAbout};
 
   function show(){
     var parts=location.hash.slice(1).split('/'),n=parts[0];if(!R[n]||(n==='overview'&&!desc()))n=desc()?'overview':'downloads';
@@ -496,11 +678,11 @@ dialog .cap div{flex:1}
     $('dc').href=url(site.discord);$('gh').href=url(site.github);
     await loadContent();
     await loadUsers();
-    $('tabs').innerHTML=TABS.filter(function(t){return t[0]!=='overview'||desc()}).map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userMods.length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
+    $('tabs').innerHTML=TABS.filter(function(t){return (t[0]!=='overview'||desc())&&(t[0]!=='install'||installGuide())}).map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userMods.length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
     $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)location.hash=b.dataset.t});
     window.addEventListener('hashchange',show);
     if(bad.length)$('warn').innerHTML='<div class="note">These files are not valid JSON and were skipped: '+bad.map(esc).join(', ')+'. Check for a missing comma or quote.</div>';
-    var rel=of('release')[0];
+    var rel=mainFile()||of('release')[0];
     $('side').innerHTML=(rel?'<div class="box"><h2>Latest release</h2><p><b>'+esc(rel.title)+'</b><br><span style="color:var(--muted)">'+(rel.version?'v'+esc(rel.version)+' · ':'')+fmt(rel.date)+'</span></p>'+((rel.links||[])[0]?'<a class="btn primary" href="'+url(rel.links[0].url)+'" target="_blank" rel="noopener">'+esc(rel.links[0].label)+'</a>':'')+'</div>':'')+
       '<div class="box"><h2>Contribute</h2><p>Post updates by adding a numbered JSON file to the content folder.</p><a href="'+url(site.github)+'">View on GitHub</a></div>';
     show();

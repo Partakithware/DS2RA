@@ -84,7 +84,7 @@ for (const f of [...files].sort((a, b) => Number(b.fileId) - Number(a.fileId))) 
     type: 'release',
     title: oneLine(f.name) || `Version ${version}`,
     version,
-    channel: ['OLD_VERSION', 'ARCHIVED'].includes(cat) ? 'archive' : 'stable',
+    channel: ['OLD_VERSION', 'ARCHIVED', 'REMOVED', 'DELETED'].includes(cat) ? 'archive' : 'stable',
     date,
     description,
     tags: [cat.toLowerCase().replace(/_/g, ' '), 'nexus'],

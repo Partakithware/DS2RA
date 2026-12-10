@@ -22,7 +22,7 @@ Dungeon Siege II Remastered 0.6.7 Preview — 2026-12-07
 (title, version, optional label such as `Preview`, a dash, the date as YYYY-MM-DD, and an optional note in brackets). Under it, an optional intro paragraph, then sections: a short heading line with no full stop at the end, followed by `- ` bullets (wrapped lines indented) and/or plain paragraphs. Blank lines separate the intro and the sections. Newest release first.
 
 ## Synced from Nexus (`nexus.json`)
-`.github/workflows/sync-nexus.yml` runs `scripts/sync-nexus.mjs` every 6 hours (or by hand from the Actions tab) and rewrites `nexus.json` with the mod's files (**Downloads**), the mod page description (**Overview**, shown as the first tab) and its gallery (**Gallery**). The Overview tab only appears once a sync has stored a description. Don't edit `nexus.json` by hand; the next sync overwrites it.
+`.github/workflows/sync-nexus.yml` runs `scripts/sync-nexus.mjs` every 6 hours (or by hand from the Actions tab) and rewrites `nexus.json` with the mod's files (**Downloads**), the mod page description (**Overview**, shown as the first tab) and its gallery (**Gallery**). The Overview tab only appears once a sync has stored a description. The **Installation** tab is built from the same description: everything from the "Installation instructions" heading up to the "Main features" heading, so editing those steps on Nexus updates the tab on the next sync. Downloads are grouped by their Nexus file category (Main, Optional, Update, Miscellaneous), with archived, old and removed files in a collapsed "Archived files" section grouped by version. Don't edit `nexus.json` by hand; the next sync overwrites it.
 
 
 ## User mods (`users/`)
