@@ -253,7 +253,8 @@ dialog .cap div{flex:1}
   // Nexus mod descriptions are BBCode. The text is HTML-escaped first, then a fixed set of tags becomes HTML;
   // unknown tags stay as plain text and links/images must be http(s).
   function bbcode(raw){
-    var s=esc(String(raw||'').replace(/\r\n?/g,'\n'));
+    var normalized = String(raw||'').replace(/\r\n?/g,'\n').replace(/<br\s*\/?>/gi,'\n');
+    var s = esc(normalized);
     var link=function(u){u=String(u||'').replace(/&quot;|&#39;/g,'').trim().replace(/&amp;/g,'&');return /^https?:\/\//i.test(u)?esc(u):''};
     s=s.replace(/\[img(?:=[^\]]*)?\]\s*([^\[\]]*?)\s*\[\/img\]/gi,function(m,u){u=link(u);return u?'<img class="bb-img" loading="lazy" src="'+u+'" alt="">':''});
     s=s.replace(/\[youtube\]\s*([\w-]{6,20})\s*\[\/youtube\]/gi,function(m,id){return '<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube</a>'});
