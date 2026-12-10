@@ -159,8 +159,31 @@ try { old = JSON.parse(await readFile(out, 'utf8')).items || []; } catch { /* fi
 let mod = null;
 try { mod = await fetchMod(); } catch (e) { warn('Nexus mod lookup (description and gallery) failed: ' + e.message); }
 
+// 3. Mod description via GraphQL (best effort).
 let description = null;
-if (mod) { try { description = descriptionOf(mod); } catch (e) { warn('Could not read the mod description: ' + e.message); } }
+try {
+  const modRes = await adaptive(
+    f => `query($ids:[CompositeIdInput!]!){ legacyMods(ids:$ids){ nodes{ ${f} } } }`,
+    ['name', 'description', 'summary', 'version', 'author'],
+    { ids: [{ gameId: String(gameId), modId: String(MOD_ID) }] }
+  );
+  const mod = modRes.legacyMods && modRes.legacyMods.nodes && modRes.legacyMods.nodes[0];
+  const rawDesc = mod ? String(mod.description || mod.summary || '').replace(/\r\n?/g, '\n').trim() : '';
+  if (rawDesc) {
+    description = {
+      type: 'description',
+      title: oneLine(mod.name) || 'Dungeon Siege 2 Remastered',
+      url: PAGE,
+      bbcode: rawDesc
+    };
+    const author = oneLine(mod.author);
+    if (author) description.author = author;
+    if (mod.version) description.version = String(mod.version);
+  }
+} catch (e) {
+  warn('Nexus GraphQL description lookup failed: ' + e.message);
+}
+
 if (!description) {
   description = old.find(i => i.type === 'description') || null;
   warn(description ? 'No description came back from Nexus; keeping the one already in nexus.json.' : 'No description came back from Nexus.');
