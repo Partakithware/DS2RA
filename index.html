@@ -97,6 +97,19 @@ h2.h{margin:0 0 1rem;font:600 1.1rem var(--sans)}
 .ag .item{grid-template-columns:7rem 1fr;padding:1rem 0}
 .ag .item:first-of-type{border-top:1px solid var(--line);padding-top:1rem}
 .lab.removed{color:var(--warn)}
+.fx{margin-top:.9rem}
+.fx>summary{cursor:pointer;color:var(--link);font-weight:500;font-size:.95rem;width:fit-content}
+.fx>summary:hover{text-decoration:underline}
+.fx>summary .m{color:var(--muted);font-weight:400}
+.fx .fl{margin-top:.5rem;padding-left:1rem;border-left:2px solid var(--line)}
+.fx .fsh{margin:.9rem 0 0;color:var(--muted);font:600 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.fx-i{padding:.8rem 0;border-top:1px solid var(--line)}
+.fx .fl>.fx-i:first-child,.fx .fsh+.fx-i{border-top:0}
+.fx-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem}
+.fx-h b{font:600 1.05rem var(--serif)}
+.fx-h .m{color:var(--muted);font-size:.88rem}
+.fx-i p{margin:.3rem 0 .45rem;color:var(--muted);font-size:.93rem;max-width:42rem}
+.fx-i .acts{margin-top:.2rem}
 
 /* Installation tab */
 .ins h2.title{margin:0 0 .3rem;font:700 1.7rem/1.25 var(--serif)}
@@ -410,7 +423,6 @@ dialog .cap div{flex:1}
 
   // Downloads are grouped like the Files tab on Nexus. The category comes from the file's Nexus category (its first
   // tag) or, for posts in content/, from channel/tags. Archived, old and removed files all go to "Archived files".
-  var DLCATS=[['main','Main files'],['optional','Optional files'],['update','Update files'],['misc','Miscellaneous files']];
   function catOf(r){
     var t=arr(r.tags).map(function(x){return String(x).toLowerCase()}),c=String(r.category||'').toLowerCase().replace(/_/g,' ');
     var has=function(k){return c===k||t.indexOf(k)>-1};
@@ -426,15 +438,41 @@ dialog .cap div{flex:1}
     return 0;
   }
   function relCmp(a,b){return verCmp(a.version,b.version)||String(b.date||'').localeCompare(String(a.date||''))||String(a.title||'').localeCompare(String(b.title||''))}
+  var words=function(t){return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(w){return w&&!/^(and|the|of|for|to|\d+)$/.test(w)})};
+  function likeness(a,b){
+    var x=words(a),y=words(b),inter=x.filter(function(w){return y.indexOf(w)>-1}).length;
+    var union=x.concat(y.filter(function(w){return x.indexOf(w)<0})).length;
+    return union?inter/union:0;
+  }
   function mainFile(){return of('release').filter(function(r){return catOf(r)==='main'}).sort(relCmp)[0]||null}
-  function relRow(r,latest){
+  function relRow(r,latest,extra){
     var t=arr(r.tags).filter(function(x){x=String(x).toLowerCase();return ['nexus','main','optional','update','miscellaneous','archived','old version','removed'].indexOf(x)<0});
     var removed=arr(r.tags).some(function(x){return /^(removed|deleted)$/i.test(x)});
     return '<article class="item"><div class="when"><b>'+(r.version?'v'+esc(r.version):'')+'</b>'+fmt(r.date)+(latest?'<br><span class="latest">Latest</span>':'')+'</div><div><h3>'+esc(r.title)+
       (removed?'<span class="lab removed">Removed from Nexus</span>':'')+'</h3>'+
       (r.description?'<p>'+esc(r.description)+'</p>':'')+
       (t.length?'<div>'+t.map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join('')+'</div>':'')+
-      '<div class="acts">'+arr(r.links).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div></div></article>';
+      '<div class="acts">'+arr(r.links).map(function(l,i){return '<a class="btn'+(i?'':' primary')+'" href="'+url(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div>'+(extra||'')+'</div></article>';
+  }
+  // A file inside a version's "Optional files" dropdown.
+  function addonRow(r){
+    var removed=arr(r.tags).some(function(x){return /^(removed|deleted)$/i.test(x)}),lk=arr(r.links)[0];
+    return '<div class="fx-i"><div class="fx-h"><b>'+esc(r.title)+'</b><span class="m">'+(r.version?'v'+esc(r.version)+' · ':'')+fmt(r.date)+'</span>'+
+      (removed?'<span class="lab removed" style="margin-left:0">Removed from Nexus</span>':'')+'</div>'+
+      (r.description?'<p>'+esc(r.description)+'</p>':'')+
+      (lk?'<div class="acts"><a class="btn" href="'+url(lk.url)+'" target="_blank" rel="noopener">'+esc(lk.label)+'</a></div>':'')+'</div>';
+  }
+  // The dropdown under a main file: optional files first, then update and miscellaneous files.
+  function addons(l,open){
+    if(!l.length)return '';
+    var parts=[['optional','Optional'],['update','Update files'],['misc','Miscellaneous'],['archive','Optional']],used=[],body='';
+    parts.forEach(function(p){
+      var g=l.filter(function(r){return catOf(r)===p[0]});
+      if(!g.length)return;
+      body+=(used.length&&used.indexOf(p[1])<0?'<p class="fsh">'+p[1]+'</p>':'')+g.map(addonRow).join('');
+      used.push(p[1]);
+    });
+    return '<details class="fx"'+(open?' open':'')+'><summary>Optional files <span class="m">('+l.length+(l.length===1?' file':' files')+')</span></summary><div class="fl">'+body+'</div></details>';
   }
   function renderDownloads(){
     var list=of('release').slice().sort(relCmp),top=mainFile();
@@ -442,22 +480,33 @@ dialog .cap div{flex:1}
     var all=false;
     function draw(){
       var q=$('q').value.toLowerCase().trim();
-      var rows=list.filter(function(r){return !q||[r.title,r.version,r.channel,r.description].concat(r.tags||[]).join(' ').toLowerCase().indexOf(q)>-1});
+      var hit=function(r){return !q||[r.title,r.version,r.channel,r.description].concat(r.tags||[]).join(' ').toLowerCase().indexOf(q)>-1};
+      var cur=list.filter(function(r){return catOf(r)!=='archive'});
+      var mains=cur.filter(function(r){return catOf(r)==='main'}),extras=cur.filter(function(r){return catOf(r)!=='main'&&hit(r)});
       var h='';
-      DLCATS.forEach(function(c){
-        var l=rows.filter(function(r){return catOf(r)===c[0]});
-        if(l.length)h+='<section class="dls"><h2 class="dh">'+c[1]+'<span class="n">'+l.length+'</span></h2>'+l.map(function(r){return relRow(r,r===top)}).join('')+'</section>';
-      });
-      var ar=rows.filter(function(r){return catOf(r)==='archive'});
+      if(mains.length){
+        // Every current optional/update file belongs with the current main file.
+        var shown=mains.filter(function(r){return hit(r)||(r===top&&extras.length)});
+        if(shown.length)h+='<section class="dls"><h2 class="dh">Main files<span class="n">'+mains.length+'</span></h2>'+
+          shown.map(function(r){return relRow(r,r===top,r===top?addons(extras,!!q):'')}).join('')+'</section>';
+      }else if(extras.length){
+        h+='<section class="dls"><h2 class="dh">Files<span class="n">'+extras.length+'</span></h2>'+extras.map(function(r){return relRow(r,false)}).join('')+'</section>';
+      }
+      var arAll=list.filter(function(r){return catOf(r)==='archive'}),ar=arAll.filter(hit);
       if(ar.length){
         var groups=[],by={};
         ar.forEach(function(r){var v=r.version||'other';if(!by[v]){by[v]=[];groups.push(v)}by[v].push(r)});
-        h+='<section class="dls"><h2 class="dh">Archived files<span class="n">'+ar.length+'</span><span class="sp"></span><button class="btn" id="ax" type="button">'+(all?'Collapse all':'Expand all')+'</button></h2>'+
+        h+='<section class="dls"><h2 class="dh">Archived files<span class="n">'+arAll.length+'</span><span class="sp"></span><button class="btn" id="ax" type="button">'+(all?'Collapse all':'Expand all')+'</button></h2>'+
           '<p class="hint">Older and replaced files, kept for reference. Use the files above unless you need a specific older version.</p>'+
           groups.map(function(v){
             var g=by[v],d=g.map(function(r){return r.date||''}).sort().pop();
+            // Nexus marks every archived file the same way, so the version's main file is the one named most like the current main file.
+            var m=null,best=0.5;
+            if(top)g.forEach(function(r){var sc=likeness(r.title,top.title);if(sc>=best&&(!m||sc>best)){m=r;best=sc}});
+            var rest=g.filter(function(r){return r!==m});
+            var inner=m?relRow(m,false,addons(rest,all||!!q)):rest.map(function(r){return relRow(r,false)}).join('');
             return '<details class="ag"'+(all||q?' open':'')+'><summary><b>'+(v==='other'?'Other':'v'+esc(v))+'</b><span class="m">'+fmt(d)+' · '+g.length+(g.length===1?' file':' files')+'</span>'+
-              '<span class="nm">'+g.map(function(r){return esc(r.title)}).join(' · ')+'</span></summary><div>'+g.map(function(r){return relRow(r,false)}).join('')+'</div></details>';
+              '<span class="nm">'+(m?esc(m.title)+(rest.length?' + '+rest.length+' optional':''):g.map(function(r){return esc(r.title)}).join(' · '))+'</span></summary><div>'+inner+'</div></details>';
           }).join('')+'</section>';
       }
       $('dl').innerHTML=h||'<p class="empty">'+(list.length?'Nothing matches that search.':'No downloads posted yet.')+'</p>';
@@ -509,7 +558,6 @@ dialog .cap div{flex:1}
   // Download buttons for a set of steps: the main file, or the current files whose names best match the heading.
   function filesFor(g){
     if(g.main){var mf=mainFile();return mf?[mf]:[]}
-    var words=function(t){return String(t).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(w){return w&&!/^(and|the|of|for|to|\d+)$/.test(w)})};
     var gw=words(g.title),best=0,hits=[];
     of('release').filter(function(r){var c=catOf(r);return c!=='archive'&&c!=='main'}).forEach(function(r){
       var rw=words(r.title),inter=gw.filter(function(w){return rw.indexOf(w)>-1}).length;
