@@ -10,6 +10,20 @@ Numbers should stay in order. The site reads `0001.json` upward and tolerates sm
 Screenshots: upload the image to `images/` and set `"image": "images/your-file.jpg"`.
 Site name, links and About text live in `site.json`.
 
+## Changelog (`CHANGELOG.txt`)
+The **Changelog** tab is read straight from `CHANGELOG.txt` in the repository root (Nexus changelogs are no longer used). To update it, replace `CHANGELOG.txt` with the new version in a pull request; the site shows it as soon as the change is merged.
+
+The file is plain text. Each release starts with a line like:
+
+```
+Dungeon Siege II Remastered 0.6.7 Preview — 2026-12-07
+```
+
+(title, version, optional label such as `Preview`, a dash, the date as YYYY-MM-DD, and an optional note in brackets). Under it, an optional intro paragraph, then sections: a short heading line with no full stop at the end, followed by `- ` bullets (wrapped lines indented) and/or plain paragraphs. Blank lines separate the intro and the sections. Newest release first.
+
+## Synced from Nexus (`nexus.json`)
+`.github/workflows/sync-nexus.yml` runs `scripts/sync-nexus.mjs` every 6 hours (or by hand from the Actions tab) and rewrites `nexus.json` with the mod's files (**Downloads**), the mod page description (**Overview**, shown as the first tab) and its gallery (**Gallery**). The Overview tab only appears once a sync has stored a description. Don't edit `nexus.json` by hand; the next sync overwrites it.
+
 
 ## User mods (`users/`)
 Community members can post their own mods under the **User Mods** tab. The tab shows a searchable list; clicking a mod opens its own page (description, download buttons, screenshots, changelog and extra links).
@@ -31,7 +45,7 @@ users/
         mod.json
 ```
 
-**Adding a user (owner):** create `users/<name>/` and add the name to `users/users.json`.
+**Adding a user (owner "Me/I"):** can create `users/<name>/` and add the name to `users/users.json` when requested in our discord.
 
 **Posting (user, via pull request):** the easiest way is `tools/post-editor.html` (see below), which writes all of this for you. By hand:
 1. Create `users/<name>/content/<mod-folder>/mod.json` (copy `users/mod-template.json`). Only `title` and one download link are really needed; every other field is optional.

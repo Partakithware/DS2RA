@@ -1,0 +1,805 @@
+Dungeon Siege II Remastered 0.6.7 Preview — 2026-12-07
+
+Sharper text, an interface sized like the original game, and fixes from player reports,
+most of them for Broken World Remastered. Both EXEs changed, so everyone playing together
+needs 0.6.7.
+
+Broken World Remastered players, please update
+- Since Broken World Remastered's first release (0.6.0), bonuses to fire, ice, lightning
+  and death damage, summon damage and healing from gear and skills did nothing for
+  spells: spells only did their base damage, summons and heals their base values. Broken
+  World Remastered was in effect played on a harder setting than the original, most of
+  all for mages. 0.6.7 fixes this. Nothing needs to change in your saves: your heroes get
+  their full bonuses as soon as you update (a player's Master Firebolt went from 3220-3935
+  to 3841-4694, exactly as in the original Broken World).
+
+New (DS2 Remastered and Broken World Remastered)
+- Sharper text: the interface fonts are now drawn at each size from outline fonts (Cinzel,
+  EB Garamond and Marcellus, chosen to match the originals; SIL Open Font License) instead
+  of being enlarged from the game's small bitmap fonts, which blurred at high
+  resolutions. Journal headings and quest and task titles keep a crisp dark outline.
+- Interface size: the interface is now scaled like the original game at 1024x768 at
+  every resolution. It is about 12% larger on 16:9 screens, 25% on 16:10 and 50% on 4:3.
+- Shared inventories (V) with many party members now shrink to fit on 4:3 and 16:10
+  screens instead of running off the right edge.
+
+Fixes (DS2 Remastered and Broken World Remastered)
+- Cutscenes on ultrawide screens (for example 3440x1440) were cropped at the top and
+  bottom; they now show the full picture, as on 16:9.
+- Journal text: words right after a change of text colour were pushed apart or ran into
+  the next word. They are now spaced normally.
+- AI Upscaled UI Textures: small icons, such as the journal's task marker, had jagged
+  edges. Their edges are now smooth.
+- Multiplayer party screen: choosing a hero saved with another mod list could crash the
+  game while drawing the 3D preview. Such a hero now shows its name and level instead, as
+  on the single player party screen.
+
+Fixes (Broken World Remastered)
+- The Bestiary showed tabs for Acts I to III; it now has Broken World's single Act IV tab.
+- The doors in the cave after Kanrad the Mad opened only with a right click (attack); a
+  left click now opens them, as the tooltip says and as in Broken World.
+- The Ancient Agallan Tablets never dropped from their chests. They now do. A chest
+  already opened in your save stays opened on that difficulty.
+- A weapon enchantment spell could not be cast while the character had two buffs (for
+  example an Embrace and a Wrath). As in Broken World, weapon enchantments now ignore the
+  buff limit.
+- Glorydeep, Vol. 47 (also wrong in the original Broken World): picking up this journal
+  book gave a second History of the Glorydeep Dwarves instead, so Vol. 47 could never be
+  collected. It now gives Vol. 47. A hero who already picked up the book keeps the
+  duplicate; the book cannot be collected again.
+
+Downloads
+- Changed in 0.6.7: AI Upscaled UI Textures and AI Upscaled Broken World UI and Menu
+  Textures (smooth small icons); Autocast Expansion (the spellbook follows the new
+  interface size; replace the earlier file, which draws the spellbook at the old size).
+- Unchanged, so keep the ones you have: AI Upscaled Broken World Game Textures and Party
+  Find (0.6.0); AI Upscaled Game Textures and Fog (0.5.1); Buff Limit (0.5.0).
+
+Compatibility
+- Both EXEs changed: everyone playing together needs 0.6.7, in DS2 Remastered and in
+  Broken World Remastered.
+- Saves are unchanged.
+
+Validation
+- Checked in game with test builds (user): the fonts and outlines in menus, journal and
+  HUD at 4K, 16:10 and 4:3; shared inventories with six members at 4:3, 16:10 and 16:9;
+  cutscenes at 16:9 and 3440x1440; the journal's colour changes and icons; and, with
+  players' saves, Master Firebolt damage, the Act IV bestiary tab, the doors after Kanrad
+  the Mad, a Superior Ancient Agallan Tablet from its chest, a weapon enchantment with two
+  buffs active and Glorydeep, Vol. 47.
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+Dungeon Siege II Remastered 0.6.6 Preview — 2026-11-19
+
+A fix release for Broken World Remastered, from a player's report. The standard Remastered
+EXE is unchanged.
+
+Fixes (Broken World Remastered)
+- Skills above 20: in Broken World, gear with +skill bonuses can lift a skill past the 20
+  points you can spend, up to 30, with smaller gains after 20. Broken World Remastered
+  stopped every skill's effect at its level 20 value. The game now loads Broken World's
+  values for levels 21 to 30, so the effect keeps growing up to 30.
+- Spending skill points: once gear pushed a skill's total past 20, no more points could be
+  spent in it, even with fewer than 20 spent (for example 15 spent and 6 from gear). Only
+  the points you spend now count towards the 20 point limit, as in Broken World.
+
+Downloads
+- Unchanged, so keep the ones you have: AI Upscaled UI Textures, AI Upscaled Broken World
+  UI and Menu Textures and Game Textures, Party Find (0.6.0); AI Upscaled Game Textures and
+  Fog (0.5.1); Autocast Expansion and Buff Limit (0.5.0).
+
+Compatibility
+- DS2 Remastered: 0.6.4, 0.6.5 and 0.6.6 players can play together (same EXE).
+- Broken World Remastered: its EXE changed, so everyone playing it together needs 0.6.6.
+- Saves are unchanged.
+
+Validation
+- Checked in game with a test build (user): with gear, a skill goes past 20 in the skills
+  window and its effect keeps rising.
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+
+Dungeon Siege II Remastered 0.6.5 Preview — 2026-11-18
+
+A fix release for Broken World Remastered, from a player's report. The standard Remastered
+EXE is unchanged.
+
+Fixes (Broken World Remastered)
+- Starting Broken World on a new difficulty could put the party where they had last been
+  on another difficulty instead of the Dryad Outpost, and the first quest then never
+  started (reported: Glorydeep Enclave on Veteran after a Mercenary playthrough). A hero
+  remembers one last start point per campaign, whatever the difficulty. When that point is
+  not unlocked on the difficulty being started, the party now starts at the campaign's
+  first start point, the Dryad Outpost. A hero who already got stuck this way should load a
+  save from before starting Broken World on that difficulty.
+
+Downloads
+- Unchanged, so keep the ones you have: AI Upscaled UI Textures, AI Upscaled Broken World
+  UI and Menu Textures and Game Textures, Party Find (0.6.0); AI Upscaled Game Textures and
+  Fog (0.5.1); Autocast Expansion and Buff Limit (0.5.0).
+
+Compatibility
+- DS2 Remastered: 0.6.4 and 0.6.5 players can play together (same EXE).
+- Broken World Remastered: its EXE changed, so everyone playing it together needs 0.6.5.
+- Saves are unchanged.
+
+Validation
+- Checked in game with a test build (user): the player's hero from before starting Broken
+  World on Veteran starts at the Dryad Outpost and the first quest begins; a hero partway
+  through Broken World still starts where the party left off.
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+
+Dungeon Siege II Remastered 0.6.4 Preview — 2026-11-16
+
+Fixes from player reports, mostly for Broken World Remastered, and one for both games.
+Both EXEs changed, so everyone playing together needs 0.6.4.
+
+Fixes (DS2 Remastered and Broken World Remastered)
+- The skills screen's green level steps showed only a short stub each instead of filling
+  up to the character's level. Each step now fills its whole bar.
+- Select Map (single player, shown when there is more than one map): the highlight sat
+  above the map names, because the scaled list font was centred with the small original
+  font's height. The names now sit in the highlight. In Broken World Remastered the list
+  also has Broken World's tighter rows, with its text a little larger than Broken World's.
+
+Fixes (Broken World Remastered)
+- Broken World's changes to the base DS2 campaign were never loaded: its lore and
+  journal tables, shops, start positions and the objects, conversations and terrain it
+  changes in the base campaign. Most visible: Broken World's reagent recipes found in the
+  base campaign never showed up in Lore -> Books. The installer now makes them loadable
+  (BrokenWorld\Resources\BWBaseCampaign.ds2res, built from your own Broken World files).
+- Game options: Broken World's More page was missing (the Remastered options screen
+  replaced it). It is back with the Dialog Box Text Scroll Speed slider (saved, and reset
+  by Defaults) and the wireless signal meter setting (the meter sits beside the battery
+  icon; off by default). Defaults no longer puts the original game's automation buttons on
+  that page, a bug Broken World also had.
+- Multiplayer: the party bar shows Broken World's tombstone over a dead member again.
+- Two typos in the patch download dialog.
+
+Installer
+- The installer now finds your Broken World installation by itself (from the entries its
+  own installer made), like it finds Dungeon Siege II, and then ticks Also install Broken
+  World Remastered. Untick it to leave Broken World out; Browse picks another folder.
+
+Known
+- A recipe that is already in your inventory (from a shop, or one picked up before this
+  fix) is learned when you drag it, but its icon stays until you save and load.
+
+Downloads
+- Unchanged, so keep the ones you have: AI Upscaled UI Textures, AI Upscaled Broken World
+  UI and Menu Textures and Game Textures, Party Find (0.6.0); AI Upscaled Game Textures and
+  Fog (0.5.1); Autocast Expansion and Buff Limit (0.5.0).
+
+Compatibility
+- DS2 Remastered: its EXE changed, so everyone playing it together needs 0.6.4.
+- Broken World Remastered: its EXE changed, so everyone playing it together needs 0.6.4.
+- Saves: the Remastered save family is unchanged; heroes from earlier releases load as
+  before.
+
+Validation
+- Checked in game by the user with test builds: a recipe dropped in the base campaign
+  going into Lore -> Books, the skills screen's level steps in both games, the Select Map
+  list in Broken World Remastered, the dialog text scroll speed, the wireless meter and the
+  multiplayer tombstones. DS2 Remastered shows Select Map only with more than one map, so
+  its list was not seen there (same fix, its own 16 point text). The patch download
+  dialog only appears for a patch server that no longer exists, so its typo fix was not
+  seen in game. The installer's Broken World detection is checked by the release tests on
+  a PC with a Broken World installation.
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+
+Dungeon Siege II Remastered 0.6.3 Preview — 2026-11-15
+
+Fixes for Broken World Remastered, most of them reported by players, and two for both games.
+The standard Remastered EXE changed too (the inn), so DS2 Remastered players need 0.6.3 to
+play together.
+
+Fixes (DS2 Remastered and Broken World Remastered)
+- The inn's list of party members was drawn in the small original font. It now uses the
+  scaled font like the rest of the menus.
+- After a message box on the hero screens (for example "you can't delete a pre-built
+  hero"), the hover text for Create and Delete hero showed in the wrong place. It now stays
+  where it belongs.
+- Deleting a hero whose save folders OneDrive had marked read-only removed his files but
+  not his folders, so the delete counted as failed: in multiplayer the hero stayed in the
+  list, and Convert later asked to overwrite a hero that was gone. The folders are now
+  removed too.
+
+Fixes (Broken World Remastered)
+- Party members recruited in Broken World joined at level 0. Broken World's party member
+  stats use two values only Broken World's own EXE knew; the Remastered EXE now has them.
+  Rehiring a member who is far behind the hero brings them to the hero's level minus 2, as
+  in Broken World.
+- Broken World Remastered ran DS2's game rules and commands instead of Broken World's, so
+  Broken World's rule changes were missing (stone affinity, toughness counted in
+  resistances, life recovery and more). Broken World's are used now, with the Remastered
+  location-name font and buff/debuff limit message.
+- Broken World's tooltips were replaced by DS2's: the Import and Convert buttons, the
+  difficulty texts, the map location names of the Broken World campaign, the Part I-III
+  quest tabs. Broken World's are used now, with the Remastered OpenSpy wording.
+- Saving an original Broken World hero with dismissed party members threw an exception
+  (Broken World stores them differently). They are read now; from the first save on they
+  are stored the Remastered way.
+- Convert in single player: Yes on the question whether to overwrite still did nothing in
+  0.6.2. It now copies the hero.
+- A hero whose original Broken World save folder is empty (no party file) showed up in
+  Convert, which asked to overwrite a hero that was not in the list. Such folders are
+  skipped now.
+- The Undead Azunite Archer Hero in the base campaign (Azunite burial grounds) was level
+  45 / 72 / 98 on Mercenary / Veteran / Elite, far above the monsters around him: Broken
+  World raised this one monster much more than the others. Now 30 / 61 / 87, in line with
+  Broken World's other changes.
+- The main menu's version line still said 0.6.0. It now shows the installed release.
+- The overwrite question had two spaces between sentences; now one, like the other boxes.
+
+Downloads
+- Unchanged, so keep the ones you have: AI Upscaled UI Textures, AI Upscaled Broken World
+  UI and Menu Textures and Game Textures, Party Find (0.6.0); AI Upscaled Game Textures and
+  Fog (0.5.1); Autocast Expansion and Buff Limit (0.5.0).
+
+Compatibility
+- DS2 Remastered: its EXE changed, so everyone playing it together needs 0.6.3.
+- Broken World Remastered: its EXE changed, so everyone playing it together needs 0.6.3.
+- Saves: the Remastered save family is unchanged, and Broken World Remastered heroes saved
+  with 0.6.0 to 0.6.2 load as normal heroes. A Broken World Remastered hero saved with 0.6.3
+  counts as "a different mod list" in 0.6.2 or earlier (the Archer Hero change is a content
+  change), so don't go back to an older release with it.
+
+Validation
+- Checked in game by the user with test builds: recruits joining and rejoining at level,
+  an original Broken World hero with nine dismissed members saved, reloaded, rejoined and
+  dismissed, the inn list in both games, the hover text, deleting a multiplayer hero with
+  read-only folders in both games (traced), Convert with overwrite, the Archer
+  Hero's level on Mercenary, the 3D preview of heroes saved before this release, and the
+  tooltips and version line.
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+
+Dungeon Siege II Remastered 0.6.2 Preview — 2026-11-14
+
+A second fix release for Broken World Remastered, for single player. The standard
+Remastered EXE is unchanged.
+
+Fixes (Broken World Remastered)
+- Convert in single player: Yes on the question whether to overwrite a hero of the same
+  name did nothing unless multiplayer had been opened earlier in that session, so the hero
+  was not copied and did not appear in the hero list. Yes now copies him.
+- Deleting a hero whose save folder is in OneDrive left his empty folder behind (OneDrive
+  marks folders read-only, and Windows does not remove a read-only folder). Convert then
+  asked to overwrite a hero that was no longer there. Empty hero folders are now removed
+  when the hero list is shown, read-only or not.
+
+Downloads
+- Unchanged, so keep the ones you have: AI Upscaled UI Textures, AI Upscaled Broken World
+  UI and Menu Textures and Game Textures, Party Find (0.6.0); AI Upscaled Game Textures and
+  Fog (0.5.1); Autocast Expansion and Buff Limit (0.5.0).
+
+Compatibility
+- DS2 Remastered: 0.6.0, 0.6.1 and 0.6.2 players can play together (same EXE).
+- Broken World Remastered: its EXE changed, so everyone playing it together needs 0.6.2.
+- Saves are unchanged.
+
+Validation
+- Checked in game with a test build (user): single player only, Convert Amlidos with Yes to
+  overwrite (he is listed, with his 3D preview), then delete him (his read-only folder is
+  removed).
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+
+Dungeon Siege II Remastered 0.6.1 Preview — 2026-11-14
+
+A fix release for Broken World Remastered. The standard Remastered EXE is unchanged.
+
+Fixes (Broken World Remastered)
+- Some of Broken World's own item icons were drawn four times too big in the inventory
+  and the equipment slots, at 1080p and other lower resolutions, with the AI Upscaled
+  Broken World UI and Menu Textures. They now have their normal size.
+- A hero converted from DS2 Remastered, or copied from the original Broken World, came
+  without his multiplayer saved games (the ds2_world and ds2x_world folders in the hero's
+  save folder). They hold the world progress, teleporters included, so multiplayer showed
+  no saved games and the campaign started without the teleporters the hero had unlocked.
+  Heroes now come with their whole folder. A hero converted with 0.6.0: copy the
+  ds2_world folder from Documents\My Games\Dungeon Siege 2\Save\MultiPlayer\<hero> into
+  Documents\My Games\Dungeon Siege 2 Broken World Remastered\Save\MultiPlayer\<hero>
+  (converting him again also works, but replaces his Broken World Remastered progress).
+- A hero last saved by DS2 Remastered no longer gets the "different mod list and/or game
+  EXE" warning in Broken World Remastered.
+- Deleting a converted hero whose save folder is in OneDrive left its folder behind.
+
+Known limitations (README)
+- New entry: "Unable to access or create a critical path" (user_path) at start means
+  Windows Security's Controlled folder access, or another antivirus's protected-folders
+  feature, blocks the updated EXE from the Documents folder. README.txt says how to allow
+  it; every update changes the EXE, so it can come back after updating.
+
+Downloads
+- Unchanged since 0.6.0, so keep the ones you have: AI Upscaled UI Textures, AI Upscaled
+  Broken World UI and Menu Textures and Game Textures, Autocast Expansion, Buff Limit, Fog,
+  Party Find. AI Upscaled Game Textures: unchanged since 0.5.1.
+
+Compatibility
+- DS2 Remastered: 0.6.0 and 0.6.1 players can play together (same EXE).
+- Broken World Remastered: its EXE changed, so everyone playing it together needs 0.6.1.
+- Saves are unchanged.
+
+Validation
+- Checked in game with test builds (user): the item icons at 1080p (inventory, equipment
+  slots, dragging, moving between party members), converting Amlidos in multiplayer (his
+  saved games listed, the base-campaign teleporters there, no warning on start), and
+  deleting him (folder removed completely).
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, on Steam and GOG test copies.
+
+Dungeon Siege II Remastered 0.6.0 Preview — 2026-11-13
+
+New: Broken World Remastered (optional)
+- The Broken World expansion on the Remastered engine: the scaled interface and display
+  modes, OpenSpy and LAN multiplayer and the other Remastered fixes, with Broken World's
+  own menus adapted to the Remastered layout, including its intro movie and its defeat
+  screen. Tick "Also install Broken World Remastered" in the installer and select your
+  Broken World folder. Everything is made on your PC from your own Broken World files and
+  your Steam or GOG DungeonSiege2.exe; nothing of Broken World is in the download and
+  Broken World's own EXE is not used (only its icon is copied).
+- Start it with DungeonSiege2BrokenWorld.exe in the game folder. It saves in
+  Documents\My Games\Dungeon Siege 2 Broken World Remastered and lists the original
+  Broken World's heroes too, in single player and multiplayer. When you choose one (Next
+  or Continue in single player, Select in multiplayer), a dialog asks whether to copy it
+  into the Remastered folder: Yes copies it and continues, and the original stays where it
+  is, unchanged; No goes back without copying. If you delete the copy, the original is
+  offered again. On its first start it takes over Remastered's display settings.
+- Broken World's premade heroes are optional: a Broken World folder without PreSaves
+  installs, and then no premades are offered.
+- DS2R-BW-PSP-Items.ini: UnlockPSPItems=1 lets Kerth offer the ten Dungeon Siege: Throne
+  of Agony (PSP) crossover items; ships set to 0 (locked, as in the original game).
+- AI Upscaled Broken World textures, built on your PC: UI and Menu Textures with the
+  minimap (on by default) and Game Textures (off by default; about 4 GB, about 10 minutes
+  on a fast graphics card). Broken World's own versions of 455 base-game textures it
+  changed now show instead of the Remastered upscaled ones, which had hidden them.
+  Command line: --bw FOLDER, --bw-no-hd, --bw-world.
+- Remastered and Broken World Remastered are different EXEs: their players cannot join
+  each other.
+- Python Core edition: Broken World Remastered for the English Broken World, with
+  its archives ready-made (made from the English Broken World's files; the installer
+  checks that your Broken World folder has those files). For other languages, use the
+  Installer or Python edition. Broken World's AI Upscaled textures are separate downloads.
+
+Fixes
+- Spell hover text in the spellbook went blank in combat, right after taking damage: the
+  interface refresh that runs when the health bar animates emptied it. Fixed.
+- The camera trailed behind the party, most noticeably when zoomed out with the wider
+  view. DS2R-Camera.ini in the game folder sets how closely it follows: it ships set to 60
+  (tight); 9 is the original game's camera. The installer adds the file only when it is
+  not there, so your own setting stays.
+- Menus are capped at 120 frames per second, as in Broken World Remastered: at higher
+  frame rates the hero on the main menu and the hero screens held his ready pose until
+  the window lost focus. The game itself is not capped.
+- Modded games: attribute points that a mod adds to Strength, Dexterity or Intelligence
+  (with RSSetNaturalSkillLevel on strength_points, dexterity_points or
+  intelligence_points) are no longer lost at the next kill. Without such a mod nothing
+  changes.
+
+Faster startup
+- Compiled game scripts are kept in DS2R-Skrit-Cache.bin next to the EXE (about 30 MB),
+  so later starts skip compiling them: about 2 seconds faster in testing. The file is
+  rebuilt by itself when the EXE or the game's archives change; deleting it is safe.
+
+Optional add-ons (separate downloads)
+- New: Party Find. Adds up the magic find and gold find of every party member, where the
+  original game only counts the member with the highest value. One settings file,
+  DS2R-Party-Find.ini (Stacking=1; 0 = the original rule).
+- Autocast Expansion, Buff Limit and Fog: unchanged; the earlier files work with 0.6.0,
+  so keep the ones you have.
+- New: AI Upscaled UI Textures, the AI Upscaled UI and Menu Textures (with the minimap)
+  ready-made, the same files the installer option builds, for every edition and for PCs
+  without a Vulkan graphics card. The pre-built Python edition no longer includes them
+  (it keeps the EXE patches and the menu) and is now called the Python Core edition
+  (DungeonSiege2Remastered-0.6.0-Python-Core): the textures are now the same download for
+  all editions, and the Python Core download is much smaller. Players of the Python Core
+  edition who want them copy this download into the game folder.
+- AI Upscaled Game Textures: unchanged since 0.5.1. New: AI Upscaled Broken World UI and
+  Menu Textures and AI Upscaled Broken World Game Textures, the files of the installer's
+  two Broken World texture options, ready-made for Broken World Remastered 0.6.0.
+
+Compatibility
+- The Remastered EXE changed: 0.5.1 and 0.6.0 players cannot join each other, so
+  everyone playing together needs 0.6.0. The Remastered save family is unchanged.
+
+Validation
+- Checked in game with test builds: Broken World Remastered single player and multiplayer
+  (hosting, the lobby after importing or converting a hero, the intro movie in both),
+  original Broken World saves loading and being copied, the defeat screen, the taskbar
+  icon, the AI Upscaled Broken World textures (main menu frames, map icons), the camera
+  setting, the menu frame cap, the spell hover text in combat, Party Find (magic find added up across two
+  members; gold find uses the same code and was not checked in game), the attribute
+  points with a test mod, and the faster second start.
+- The release tests install, update, verify and roll back both editions with and without
+  Broken World Remastered, including a Broken World folder without PreSaves, on Steam and
+  GOG test copies.
+
+Dungeon Siege II Remastered 0.5.1 Preview — 2026-10-24
+
+Fixes
+- Crash at start: a party saved with a different mod list and/or game EXE could crash the
+  game as soon as the main menu (or the single player party screen) showed its 3D
+  preview, before any warning could appear. Such parties now get no 3D preview; their
+  name and level are shown, and they still load with Next after the warning. Parties from
+  the original game 2.3 and from game versions known to load fine (so far: 2.0 with the
+  4 GB patch) keep their preview. If such a party loads correctly, save it once in
+  Remastered: from then on it is a Remastered party and shows its preview again.
+- Remastered now keeps its own settings file, DungeonSiege2Remastered.ini (copied from the
+  original game's DungeonSiege2.ini on the first start, so your display settings carry
+  over). The original game, its mods and other copies of the game no longer change which
+  party Remastered's main menu shows, or Remastered's settings.
+- Minimap fog of war: on the Remastered minimap it only cleared very close to the party
+  (unless the Tab map was open). It now clears as far out as in the original game.
+- The Remastered EXE changed: 0.5.0 and 0.5.1 players cannot join each other, so everyone
+  playing together needs 0.5.1.
+
+AI Upscaled Game Textures
+- Some water rendered pure black (for example in the Underground Shelter in the eastern
+  Greilyn jungle): the game's reflection cube maps had been saved as flat textures. They
+  are now upscaled correctly, face by face. Only DS2HD-Effects.ds2res changed: players who
+  already have the textures can use the small AI Upscaled Game Textures Update download.
+
+Optional add-ons (separate downloads)
+- New: Fog. Pushes the distance fog back or removes it, and the game draws the world
+  further out. One settings file, DS2R-Fog.ini, in the game folder: FogDistance is a
+  percentage of the original fog (100 = original, 200 = twice as far, 0 = no fog); it
+  ships set to 125 (the first 0.5.1 upload shipped 200). At 400 and above, and with 0,
+  terrain can be seen loading in at the edge of the view, and drawing further costs frame
+  rate. Saves are not affected.
+- Autocast Expansion and Buff Limit: unchanged since 0.5.0; the 0.5.0 files work with 0.5.1.
+
+Validation
+- Checked in game with test builds: a party from another mod setup as the main menu's
+  party (no crash, no preview; it still warns on Next), the 2.0 + 4 GB party's preview,
+  the new settings file taking over the display settings, the minimap fog of war at 4K,
+  the water in the Underground Shelter (fixed with the original cube maps; the upscaled
+  cube maps were compared with the originals face by face), and the Fog add-on at 200,
+  400 and 0.
+
+Dungeon Siege II Remastered 0.5.0 Preview — 2026-10-18
+
+Saves
+- Parties from the original game and parties saved with a different mod list and/or game
+  EXE are listed and can be loaded. Before, Remastered hid every party that it had not
+  saved itself with its current content.
+- Each kind shows its own warning in the game's dialog before it loads:
+  ORIGINAL GAME PARTY - STEAM 2.3 or - GOG 2.3 for a party from the unmodded original game
+  (it should not conflict with Remastered), and DIFFERENT MOD LIST AND/OR GAME EXE for any
+  other party (other mods, another game version or a patched EXE; loading it could
+  corrupt the save). Every warning asks you to back up the save first and says that once
+  the party is saved in Remastered, the original game can no longer load it. Yes loads
+  the party, No goes back.
+- Where the warning appears: single player when you click Next on the party screen (Yes
+  goes on to choosing the world and difficulty) or Continue on the main menu; multiplayer
+  when you choose the party with Select (in place of the "set as active party?" question).
+  The multiplayer lobby no longer picks such a party by itself when it opens; choose it
+  with Select.
+- Remastered saves load as before, without a warning; the save family is unchanged.
+- The Remastered EXE changed: 0.4.1 and 0.5.0 players cannot join each other, so everyone
+  playing together needs 0.5.0.
+
+Interface
+- 'V' (all party inventories) with 4-6 party members: every member's inventory is now shown
+  at full size, like with 3 members, instead of the smaller (0.6 scale) panels. All six
+  fit side by side at any resolution.
+- Your hero's portrait (party bar, inventories) is now as sharp as the companions'
+  AI-upscaled portraits: the game renders it at four times the resolution.
+- The teleport screen is centred on the screen.
+- Multiplayer lobby: the round frame of the party portrait at the top left is no longer
+  squashed at high resolutions, and the portrait is centred inside it.
+- "... cannot retain any more buffs." (and the debuff version) now appears when a spell is
+  refused because its target already holds as many buffs (or debuffs) as it can. The
+  original game checked the caster's buffs instead of the target's, so the message was
+  often missing or shown for the wrong reason. The limits themselves are unchanged.
+
+Optional add-ons (separate downloads)
+- Autocast Expansion: the spellbook's reserve slots (7-10) become autocast slots, used like
+  slots 5 and 6, under one "Autocast Spells" heading; spells that may not autocast are
+  refused there, as in slots 5 and 6. Copy its Resources folder into the
+  game folder; delete its one file to remove it. Saves stay compatible with and without
+  it. In multiplayer every player needs it: players with and without it cannot play
+  together online.
+- Buff Limit: choose how many buffs (Embrace and Wrath spells) each character can hold at
+  the same time; the original game allows 2. One settings file, DS2R-Buff-Limit.ini, in
+  the game folder: set MaxBuffs (1 to 99) and restart the game. It ships set to 2; delete
+  it to go back. Applies to every character, monsters included. Saves stay compatible.
+  Not yet tested in multiplayer: everyone in a game should use the same value.
+
+Validation
+- Tested with parties from fresh, unmodded Steam 2.3 and GOG 2.3 installs, parties from
+  version 2.0 with a 4 GB patch, parties from early Remastered test builds and Remastered
+  parties, in single player (Next and Continue) and multiplayer (Select and the lobby's
+  automatic choice); all warnings fit their dialog.
+- Checked in game at 4K with test builds: full-size 'V' with 4 members, the sharp hero
+  portrait, the centred teleport screen and the lobby portrait frame. The Autocast
+  Expansion add-on was tested in single player (a spell in slot 8 was autocast; offensive
+  spells were refused in slots 7-10; a save made with it kept the normal Remastered save
+  stamp) and online between two PCs (it works when both players have it; both need it). The Buff Limit add-on and the corrected message were tested in single player
+  with test builds; saves made with them loaded without a warning.
+
+Dungeon Siege II Remastered 0.4.1 Preview — 2026-10-16
+
+Online play (OpenSpy)
+- Joining a host that has Radmin VPN or Hamachi installed failed with "failed to establish
+  direct connection with host": the host's Radmin (26.x.x.x) or Hamachi (25.x.x.x) address
+  was taken for its Internet address. Those virtual network addresses are no longer used
+  for Internet games; joiners connect to the host's real Internet address. LAN games over
+  Hamachi or Radmin are unchanged.
+- The Remastered EXE changed: 0.4.0 and 0.4.1 players cannot join each other, so everyone
+  playing together needs 0.4.1.
+
+Interface
+- 'V' (all party inventories) with 4-6 party members: item icons moved between members'
+  inventories turned too big (or too small), and an item being dragged was shown bigger
+  than normal. Icons now keep their normal size when moved or dragged.
+
+Installer
+- Pause and Cancel buttons: Pause halts a running build (the AI Upscaled Game Textures can
+  take hours; the progress bar shows it is paused, and the time left stays accurate after
+  a pause) and Resume continues it; Cancel stops the installation without changing
+  anything in the game folder, keeping the game textures made so far for the next run.
+  Closing the window while installing asks whether to cancel.
+- AI Upscaled UI and Menu Textures and the minimap finished before a cancel (or a closed
+  installer / restart) are kept and reused by the next run instead of being built again,
+  like the AI Upscaled Game Textures. Parts that are already installed and verify are
+  never rebuilt (now including the adaptive menu).
+- A message box tells you when the installation is complete (or was cancelled or failed).
+
+Documentation
+- Hosting without UPnP: the README now says to forward UDP 2300-2400 (the game uses a free
+  port in that range, not always 2302) and UDP 6500, and that "failed to establish direct
+  connection with host" for joining players means those ports are not reaching the host.
+- The README files of the pre-built edition and of the AI Upscaled Game Textures download
+  now describe only those two downloads.
+The AI Upscaled Game Textures are the same textures as in 0.4.0.
+
+Dungeon Siege II Remastered 0.4.0 Preview — 2026-10-09
+
+AI Upscaled Game Textures (new, optional)
+- New installer option "Build AI Upscaled Game Textures": about 15,000 of the game's own
+  textures (terrain, characters and armor, monsters, NPCs, items, weapons, spell effects,
+  decals) are upscaled to four times their resolution on your PC with the bundled
+  Real-ESRGAN, the same upscaler as the UI and menu textures. Off by default.
+- Repeating ground textures are upscaled as tiles, so no seams appear where they meet;
+  transparency is upscaled too; distant (mipmap) levels keep their colours.
+- About 16 GB in Resources\DS2HD-*.ds2res (14 files by category). The build needs about
+  35 GB free while it runs, takes about 25 minutes on a fast graphics card (hours on
+  slower ones) and continues where it stopped if interrupted.
+
+AI Upscaled UI and Menu Textures (was "HD artwork")
+- Now also include the minimap and Tab map, next to the map icons they already had:
+  Resources\DS2HD-Minimap.ds2res (the Remastered EXE loads it although the game normally
+  ignores map images outside the map file; the game's map, World.ds2map, is not changed,
+  so players with and without it can play together). About 0.5 GB more and a couple of
+  minutes more build time.
+
+Game
+- The Remastered EXE can now use up to 4 GB of memory instead of 2 GB (large address
+  aware), leaving room for the larger textures. With the AI Upscaled Game Textures the
+  game used about 1.3 GB at most in testing.
+
+Online play (OpenSpy)
+- Players on the same home network as an Internet host (e.g. two PCs behind one router) no
+  longer see the host's game vanish from the list after a refresh when the host also has a
+  VPN or virtual network adapter (NordVPN, Hamachi): the host now reports its main network
+  address first, which is the one those players ask.
+- Hosting from a PC with a VPN or virtual network adapter (e.g. NordVPN): players who
+  joined sat alone in the game lobby and the host saw only itself. Host and players now
+  meet in the same lobby.
+- OpenSpy does not officially support Dungeon Siege II, so Remastered builds the needed
+  features directly into the game to bridge that gap: what OpenSpy's client DLL did
+  (UPnP port forwards, the right address with Teredo/VPN adapters) plus fixes for hosting
+  and joining (the addresses hosts advertise, the game lobby fix above). The client DLL is
+  therefore no longer recommended, and an existing version.dll is now moved into the
+  backup folder so it cannot conflict with Remastered.
+
+Installer
+- Start the game from Steam or GOG Galaxy as usual: DungeonSiege2.exe is now replaced by
+  the Remastered EXE, and your original is kept as DungeonSiege2-Original.exe (used for
+  later updates). DungeonSiege2Remastered.exe from earlier versions is moved into the
+  backup folder, so the game folder has one Remastered EXE; point old shortcuts to
+  DungeonSiege2.exe. If Steam or GOG Galaxy restores the original (verify / repair files),
+  run the installer again.
+- New names: "AI Upscaled UI and Menu Textures" (was HD artwork) and "AI Upscaled Game
+  Textures"; the window says "Install Dungeon Siege II Remastered 0.4.0".
+- The installer checks the installed AI Upscaled Game Textures quickly on every run and
+  fully after installing; older or damaged files are replaced and kept in the backup
+  folder.
+
+Validation notes
+AI Upscaled Game Textures built and installed on one Steam PC (RTX 5090): checked in game
+in towns, forests, caves, fights, close-ups of party and monsters; one bug found and
+fixed during testing (rocks around campfires turned black at a distance). Memory with
+4x textures: about 1.1-1.3 GB of address space, ~350 MB of graphics memory. Minimap:
+checked with test images on the minimap and Tab map. Internet games between two PCs, each
+hosting in turn, one with the AI Upscaled Game Textures and minimap and one without:
+lobby and loading in work. Recipes checked against Steam, GOG and CD 2.0 game files (all
+17,522 source textures identical). Not tested: slower or low-memory graphics cards, long
+play sessions.
+
+Dungeon Siege II Remastered 0.3.2 Preview — 2026-10-03
+
+Online play (OpenSpy)
+- Players on other networks can now join Internet games: the host used to advertise an
+  address that only works on its own network, so joining failed with "failed to establish
+  direct connection with host" unless both players were on the same network.
+- The host asks its router to forward the game ports automatically (UPnP) while hosting,
+  including the game-list query port, and removes the forwards again on exit. Without
+  UPnP, forward UDP 2302 and UDP 6500 (see README).
+- Several PCs hosting behind one router no longer remove each other's forwards.
+- Portal list: a hint on the bottom bar explains that games are listed inside each portal.
+  The Population and Currently Playing columns show "-", because OpenSpy does not report
+  them (they showed 0/200 and 0); the Games column is kept.
+
+Menus
+- Select Multiplayer Connection: after backing out of the portal list, hover text (e.g.
+  "Back to the Main Menu") appeared mid-left instead of in the bar at the bottom.
+
+Packaging
+- Smaller engine: unused parts of the bundled Python are removed (networking, SSL,
+  database, ctypes, pythonw.exe and a stray .bat file), so the engine has no network
+  access. README explains what is in the engine folder.
+
+Validation notes
+Tested with two Steam PCs: one at home hosting, the other on mobile data joining, in both
+directions, with the router's UPnP and with a manual port forward. Not tested: routers
+with UPnP turned off (manual forward), two PCs hosting behind one router at the same time.
+
+Dungeon Siege II Remastered 0.3.1 Preview — 2026-10-02
+
+Packaging
+- No archives inside the download (a Nexus Mods requirement): the Python edition's
+  EXE patch files (remaster.patch, remaster-gog.patch) are no longer compressed, and the
+  bundled Python's standard library is unpacked (engine\Lib instead of python314.zip).
+- No gameplay or installer behaviour changes compared with 0.3.0 (the main menu shows
+  the new version).
+
+Dungeon Siege II Remastered 0.3.0 Preview — 2026-10-02
+
+Installation
+- No game content is included any more: the menu/interface and the optional HD
+  artwork are built on your PC from your own game files by the bundled engine
+  (menu about 15 seconds; HD artwork a few minutes, Vulkan GPU, optional checkbox,
+  skipped with a message if it cannot run). Nothing is downloaded during install.
+- GOG v2.3 supported alongside Steam (own patch, same Remastered code, GOG icon kept);
+  Locate Steam install / Locate GOG install buttons.
+- Requires 64-bit Windows.
+- Online ID for Steam and GOG copies added automatically (see Online play); Windows
+  asks for administrator permission once to add it.
+- Installer and README now say that the original EXE also loads the Remastered
+  resources, so it no longer starts the unmodified game.
+- Licensing: engine\tank_io.py is licensed under the GNU AGPL v3 (based on Siege
+  Control by kaiytech); third-party notices in engine\THIRD-PARTY-NOTICES.txt.
+
+Online play (OpenSpy)
+- OpenSpy built in: the game connects to OpenSpy directly; no version.dll needed.
+- OpenSpy (version.dll) is no longer bundled; the installer leaves any existing
+  version.dll untouched. See README for the optional OpenSpy download.
+- Save\Gamespy is copied once to Save\Openspy, the folder for OpenSpy (Cloud Saves)
+  parties, kept in case OpenSpy supports them in the future (the originals stay).
+- Online ID for Steam and GOG copies, added automatically: a random ID, created only
+  if missing, never overwritten, one administrator prompt. (Command line:
+  --no-online-id skips it.)
+- The game's messages now speak of an "online ID"; a "Sending ID to OpenSpy..." message.
+- Multiplayer menu: Internet is now called OpenSpy; the GameSpy-profile button is now
+  OpenSpy (Cloud Saves) and greyed out (OpenSpy does not store parties online).
+- Multiplayer badge shows OpenSpy as text instead of the logo.
+- Lobby chat outside a Portal shows a hint ("Lobby chat only works inside a Portal...")
+  and Send is greyed until you join a Portal (Internet/OpenSpy lobbies).
+- Staging area shows other players' party name and size.
+- Game-list sort arrow sized to the header text and centered.
+
+LAN play
+- LAN games over Hamachi or with VPN/virtual adapters (e.g. NordLynx) now start for
+  the joiners: no more "Initializing communication with host..." or "failed to
+  establish direct connection" (the old workaround was to launch the host with its
+  internet off).
+- Players connect over the network on which they found the game.
+- A host reachable on several networks (e.g. same LAN plus Hamachi) is listed once.
+- The game's own Windows Firewall dialog no longer appears every time Multiplayer is
+  opened (its "yes" could not work without administrator rights); Windows' own
+  allow-access prompt handles the firewall.
+
+Gameplay UI
+- 'V' (all party inventories): each member's inventory and items in their own place,
+  scaled for the resolution (they were stacked on top of each other).
+- In-game chat: notifications (loading, new tasks, item labels) appear automatically
+  again; full-width chat above the bottom bar and left of the minimap, in the same
+  place whether the chat is open or closed.
+- Graves of dead party members on the Tab map and minimap at normal size (were ~4x).
+- Character panels: shrinking no longer leaves a see-through gap, a shrunk panel stays
+  shrunk after alt-tab or reloading, and holding the resize handle still no longer
+  makes the panel flip between two widths (that flicker was in the original game too).
+
+Compatibility
+- Everyone playing together must use the same Remastered version (the game's content
+  check includes the EXE).
+- The Remastered save family is unchanged.
+
+Validation notes
+Online, LAN and Hamachi fixes were tested on two Steam PCs, with each PC hosting
+(Hamachi both on its own and together with a shared LAN).
+Not tested: three or more players on mixed networks (LAN plus Hamachi), mesh VPNs
+(e.g. Tailscale, NordVPN Meshnet), GOG multiplayer, and playing while connected to a
+VPN service.
+
+Dungeon Siege II Remastered 0.2.0 Preview — 2026-09-23
+
+Display and camera
+- Borderless resolution selection and display-mode switching use the selected size.
+- Aspect-ratio preservation for borderless and fullscreen presentation.
+- Aspect-based gameplay FOV with matching mouse picking; menu scenery stays native.
+
+Gameplay UI
+- Resolution-aware party portraits, status bars, dialogue, hover text and options text.
+- Corrected inventory grid placement, frame joins, feathering and drag shading.
+- Merchant and stash bottom-row repair and blended transitions.
+- Whole-cell stash/trade grid sizing at fractional resolutions.
+- Centered cutscene subtitles and enemy hover health bars.
+- Camera-tutorial centering and resolution-relative teleport-button spacing.
+- Tab-map labels, leader lines and guiding-arrow projection follow map sizing.
+- Help-tip inner-frame corner and minification corrections.
+
+Release packaging
+- Main-menu label updated to 0.2.0, build 2026.09.23.1.
+- Standalone Windows patcher validates the Steam EXE and release payloads.
+- Finished .ds2res resources included; no developer tools required to install.
+- Existing Remastered save-family tag and installed filenames retained.
+
+Validation notes
+The final guiding-arrow fix was user-verified at all tested resolutions.
+Automated layout checks cover 640x480 through 8K and ultrawide sizes.
+Camera-tutorial and teleport-button corrections passed code/layout checks;
+their full interactive visual checks remain pending. Not every rare quest,
+localized string or third-party mod combination has been tested.
+
+Dungeon Siege II Remastered 0.1.0 Preview — 2026-09-21 (build 2026.09.21.1, initial preview)
+
+A modernization of the Steam version of Dungeon Siege II, focused on high-resolution UI,
+display options, multiplayer compatibility and faster startup while preserving the
+original visual style.
+
+Interface and artwork
+- High-resolution UI scaling across the main menus and selected gameplay interfaces,
+  including the HUD, inventory, tooltips, overhead names, loading screens and
+  multiplayer menus.
+- Better text readability: scaled fonts and adjusted buttons, borders, scrollbars and
+  dialog layouts.
+- HD UI artwork pack covering 5,226 textures, preserving the original artwork,
+  transparency and atlas layout.
+- Inventory drag images correctly sized, centered and placed.
+- Scaled cursor that keeps the original camera-rotation artwork, with fixes for cursor
+  drift and relative mouse input.
+- Remastered version and build shown in the main menu.
+
+Display
+- In-game selector for Windowed, Fullscreen and Borderless Fullscreen.
+- Better borderless startup sizing, focus handling and display-setting Apply/Cancel.
+- Corrected resolution handling when exiting the game.
+
+Multiplayer
+- Multiplayer enabled in the Steam executable, with OpenSpy compatibility.
+- Better LAN discovery and hosting on PCs with several network adapters.
+- Fixed nickname handling; more readable server browser, lobby, chat, registration and
+  connection dialogs.
+
+Startup and stability
+- Parallel startup compilation of effect scripts and file-backed components (up to two
+  workers per phase).
+- Shorter startup CPU-detection probe (same measurement units).
+- Fixed an out-of-bounds vertex-copy path for affected vertex counts.
+
+Saves and compatibility
+- A dedicated Remastered save family, kept across compatible Remastered updates.
+- Remastered saves are separate from untagged, original-game and Broken World saves;
+  a new Remastered party is required (existing saves are not converted).
+- The original Steam executable is kept separate from the Remastered executable.
+
+Preview limitations (status as of 0.3.2 in brackets)
+- UI and resolution coverage was incomplete. [Largely addressed in 0.2.0-0.3.2; a rare
+  screen may still need work.]
+- Ultrawide presentation was not fully verified. [Resolved in 0.2.0: aspect-preserving
+  presentation, aspect-based gameplay FOV and layout checks up to 8K and ultrawide.]

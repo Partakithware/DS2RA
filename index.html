@@ -68,6 +68,40 @@ h2.h{margin:0 0 1rem;font:600 1.1rem var(--sans)}
 .cl h4{margin:1rem 0 .25rem;font:600 .95rem var(--sans)}
 .cl ul{margin:0;padding-left:1.2rem;max-width:42rem}
 .cl li{margin:.15rem 0}
+.cl .note-t{display:block;margin-top:.15rem;color:var(--muted);font-size:.85rem}
+.cl .lead p{margin:0 0 .6rem;color:var(--text)}
+.cl details{margin-top:.2rem}
+.cl summary{cursor:pointer;color:var(--link);font-weight:500;font-size:.95rem}
+#main{min-width:0}
+.cl summary:hover{text-decoration:underline}
+.cl details[open] summary{margin-bottom:.2rem}
+.cl .body p{margin:.25rem 0 .5rem;color:var(--muted);max-width:42rem}
+.cl .tools{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}
+.cl .tools .search{margin:0;flex:1}
+
+.ov .meta{margin:0 0 .2rem}
+.ov h2.title{margin:0 0 .3rem;font:700 1.7rem/1.25 var(--serif)}
+.ov .acts{margin:.9rem 0 1.6rem}
+.ov .src{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.bb{max-width:46rem;overflow-wrap:anywhere}
+.bb p{margin:0 0 .9rem}
+.bb .gap{display:block;height:.9rem}
+.bb strong{color:var(--text);font-weight:600}
+.bb h4.bb-h{margin:1.6rem 0 .5rem;font:600 1.15rem var(--serif);color:var(--text)}
+.bb ul,.bb ol{margin:.3rem 0 .9rem;padding-left:1.3rem}
+.bb li{margin:.15rem 0}
+.bb blockquote{margin:.6rem 0 1rem;padding:.5rem 1rem;border-left:3px solid var(--line);background:var(--surface);color:var(--muted)}
+.bb pre{margin:.6rem 0 1rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow-x:auto;white-space:pre-wrap;font-size:.9rem}
+.bb hr{border:0;border-top:1px solid var(--line);margin:1.4rem 0}
+.bb img.bb-img{display:block;max-width:100%;height:auto;margin:.5rem auto;border-radius:4px}
+.bb .bb-center{text-align:center} .bb .bb-right{text-align:right}
+.bb .bb-center img.bb-img{margin-left:auto;margin-right:auto}
+.bb details.bb-spoiler{margin:.5rem 0 1rem;padding:.5rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.bb details.bb-spoiler summary{cursor:pointer;color:var(--link)}
+.bb .s1{font-size:.75em}.bb .s2{font-size:.875em}.bb .s3{font-size:1em}.bb .s4{font-size:1.2em}.bb .s5{font-size:1.45em}.bb .s6{font-size:1.75em}.bb .s7{font-size:2.1em}
+.bb .s5,.bb .s6,.bb .s7{line-height:1.3}
+.bb table{border-collapse:collapse;margin:.6rem 0 1rem;display:block;overflow-x:auto}
+.bb td,.bb th{border:1px solid var(--line);padding:.35rem .6rem;text-align:left}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
 .shot{margin:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden;cursor:zoom-in;padding:0;text-align:left;color:inherit;font:inherit;width:100%}
@@ -145,6 +179,12 @@ dialog .cap div{flex:1}
   var pad=function(n){return ('0000'+n).slice(-4)};
   var site={},items=[],bad=[],shots=[],cur=0,userNames=[],userMods=[],userInfo={};
 
+  function getText(path){
+    return fetch(path,{cache:'no-cache'}).then(function(r){
+      if(!r.ok) return null;
+      return r.arrayBuffer().then(function(b){return new TextDecoder('utf-8').decode(b)});
+    }).catch(function(){return null});
+  }
   function get(path){
     return fetch(path,{cache:'no-cache'}).then(function(r){
       if(!r.ok) return null;
@@ -162,9 +202,122 @@ dialog .cap div{flex:1}
       if(!found) break;
     }
     var nx=await get('nexus.json');
-    if(nx&&Array.isArray(nx.items))nx.items.forEach(function(j){j._n=0;items.push(j)});
+    // The changelog comes from CHANGELOG.txt (below), so changelog entries in nexus.json are ignored.
+    if(nx&&Array.isArray(nx.items))nx.items.forEach(function(j){if(j&&j.type!=='changelog'){j._n=0;items.push(j)}});
+    var txt=await getText('CHANGELOG.txt');
+    if(txt)parseChangelog(txt).forEach(function(j){items.push(j)});
     items.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b._n-a._n});
   }
+  // CHANGELOG.txt (repository root). A release starts with a line like
+  //   Dungeon Siege II Remastered 0.6.7 Preview — 2026-12-07 (optional note)
+  // Under it: an optional intro paragraph, then sections. A section is a short heading line (no full stop at the end)
+  // followed by "- " bullets (continuation lines are indented) and/or plain paragraph lines. Blank lines separate blocks.
+  var HEAD=/^(\S.*?)\s+v?(\d+(?:\.\d+)+[0-9A-Za-z.\-]*)\s*(.*?)\s+[\u2014\u2013-]{1,2}\s+(\d{4}-\d{2}-\d{2})\s*(?:\((.*)\))?\s*$/;
+  function parseChangelog(txt){
+    var lines=String(txt).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+    var out=[],cur=null,block=[];
+    function flush(){
+      if(!cur||!block.length){block=[];return}
+      var first=block[0].trim(),body=[],start=0;
+      var heading=block.length>1&&!/^[\s\-]/.test(block[0])&&first.length<=72&&!/[.,;:!?]$/.test(first);
+      if(heading)start=1;
+      var last=null;
+      for(var i=start;i<block.length;i++){
+        var ln=block[i];
+        if(/^-\s/.test(ln)){ // new bullet
+          if(!last||!last.ul){last={ul:[]};body.push(last)}
+          last.ul.push(ln.replace(/^-\s+/,'').trim());
+        }else if(/^\s/.test(ln)&&last&&last.ul){ // bullet continuation
+          last.ul[last.ul.length-1]+=' '+ln.trim();
+        }else if(last&&last.p!=null&&!/^\s/.test(block[i-1]||'x')&&!/^-\s/.test(block[i-1]||'')){
+          last.p+=' '+ln.trim(); // wrapped paragraph line
+        }else{
+          last={p:ln.trim()};body.push(last);
+        }
+      }
+      if(heading)cur.sections.push({heading:first,body:body});
+      else if(cur.sections.length)cur.sections[cur.sections.length-1].body=cur.sections[cur.sections.length-1].body.concat(body);
+      else cur.intro=cur.intro.concat(body);
+      block=[];
+    }
+    lines.forEach(function(ln){
+      var m=HEAD.exec(ln);
+      if(m){flush();cur={type:'changelog',title:m[1].trim(),version:m[2],label:m[3].trim(),date:m[4],note:(m[5]||'').trim(),intro:[],sections:[],_n:-1,_txt:true};out.push(cur);return}
+      if(!ln.trim()){flush();return}
+      block.push(ln.replace(/\s+$/,''));
+    });
+    flush();
+    return out;
+  }
+
+  // Nexus mod descriptions are BBCode. The text is HTML-escaped first, then a fixed set of tags becomes HTML;
+  // unknown tags stay as plain text and links/images must be http(s).
+  function bbcode(raw){
+    var s=esc(String(raw||'').replace(/\r\n?/g,'\n'));
+    var link=function(u){u=String(u||'').replace(/&quot;|&#39;/g,'').trim().replace(/&amp;/g,'&');return /^https?:\/\//i.test(u)?esc(u):''};
+    s=s.replace(/\[img(?:=[^\]]*)?\]\s*([^\[\]]*?)\s*\[\/img\]/gi,function(m,u){u=link(u);return u?'<img class="bb-img" loading="lazy" src="'+u+'" alt="">':''});
+    s=s.replace(/\[youtube\]\s*([\w-]{6,20})\s*\[\/youtube\]/gi,function(m,id){return '<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube</a>'});
+    s=s.replace(/\[url\]\s*([^\[\]]*?)\s*\[\/url\]/gi,function(m,u){var h=link(u);return h?'<a href="'+h+'" target="_blank" rel="noopener">'+h+'</a>':u});
+    s=s.replace(/\[email\]\s*([^\[\]\s]+@[^\[\]\s]+)\s*\[\/email\]/gi,'<a href="mailto:$1">$1</a>');
+    var BLOCK={center:1,left:1,right:1,justify:1,quote:1,code:1,heading:1,list:1,spoiler:1,table:1,tr:1,td:1,th:1};
+    function open(t,a){
+      a=String(a==null?'':a).replace(/&quot;|&#39;/g,'').trim();
+      switch(t){
+        case 'b':return['<strong>','</strong>'];
+        case 'i':return['<em>','</em>'];
+        case 'u':return['<u>','</u>'];
+        case 's':case 'strike':return['<s>','</s>'];
+        case 'sup':return['<sup>','</sup>'];
+        case 'sub':return['<sub>','</sub>'];
+        case 'center':return['<div class="bb-center">','</div>'];
+        case 'right':return['<div class="bb-right">','</div>'];
+        case 'left':case 'justify':return['<div>','</div>'];
+        case 'size':var n=Math.max(1,Math.min(7,parseInt(a,10)||3));return['<span class="s'+n+'">','</span>'];
+        case 'color':return /^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(a)?['<span style="color:'+a+'">','</span>']:['<span>','</span>'];
+        case 'font':return['<span>','</span>'];
+        case 'quote':return['<blockquote>'+(a?'<b>'+a+'</b><br>':''),'</blockquote>'];
+        case 'code':return['<pre><code>','</code></pre>'];
+        case 'heading':return['<h4 class="bb-h">','</h4>'];
+        case 'url':var h=link(a);return h?['<a href="'+h+'" target="_blank" rel="noopener">','</a>']:['<span>','</span>'];
+        case 'spoiler':return['<details class="bb-spoiler"><summary>'+(a||'Spoiler')+'</summary>','</details>'];
+        case 'list':return /^[1aAiI]$/.test(a)?['<ol>','</ol>']:['<ul>','</ul>'];
+        case 'table':return['<table>','</table>'];
+        case 'tr':return['<tr>','</tr>'];
+        case 'td':return['<td>','</td>'];
+        case 'th':return['<th>','</th>'];
+      }
+      return null;
+    }
+    var html='',stack=[],re=/\[(\/?)([a-z]+|\*)(?:=([^\]\n]*))?\]/gi,pos=0,m;
+    var inCode=function(){for(var i=stack.length-1;i>=0;i--)if(stack[i].t==='code')return true;return false};
+    var text=function(t){html+=inCode()?t:t.replace(/\n/g,'<br>')};
+    function closeTo(i){while(stack.length>i)html+=stack.pop().c}
+    while((m=re.exec(s))){
+      var t=m[2].toLowerCase(),cls=m[1]==='/';
+      if(inCode()&&!(cls&&t==='code')){continue}
+      text(s.slice(pos,m.index));pos=re.lastIndex;
+      if(t==='hr'||t==='line'){if(!cls)html+='<hr>';continue}
+      if(t==='*'){ // list item: close the previous item of the innermost list
+        var li=-1;for(var k=stack.length-1;k>=0;k--){if(stack[k].t==='list'){li=k;break}}
+        if(li<0){html+='&bull; ';continue}
+        closeTo(li+1);stack.push({t:'*',c:'</li>'});html+='<li>';continue;
+      }
+      if(cls){
+        var at=-1;for(var j=stack.length-1;j>=0;j--){if(stack[j].t===t){at=j;break}}
+        if(at>=0)closeTo(at);else if(!open(t,''))text(m[0]); // an unknown closing tag stays as text
+        continue;
+      }
+      var o=open(t,m[3]);
+      if(!o){text(m[0]);continue}
+      stack.push({t:t,c:o[1]});html+=o[0];
+    }
+    text(s.slice(pos));closeTo(0);
+    // Tidy line breaks next to block elements; a blank line becomes a paragraph gap.
+    var B='(?:ul|ol|li|blockquote|pre|div|h4|hr|details|summary|table|tr|td|th|img)';
+    html=html.replace(new RegExp('(<\\/?'+B+'\\b[^>]*>)(?:\\s*<br>)+','g'),'$1').replace(new RegExp('(?:<br>\\s*)+(<\\/?'+B+'\\b)','g'),'$1');
+    return html.replace(/^(\s*<br>)+|(<br>\s*)+$/g,'').replace(/(?:<br>\s*){2,}/g,'<span class="gap"></span>');
+  }
+
   // User mods: users/users.json lists the user folders. Each user folder has mods.json (the list of its mod folder names)
   // and content/<mod>/mod.json for every mod. A mod with "ismod": false in its mod.json is hidden.
   var userBase=function(u){return 'users/'+encodeURIComponent(u)+'/'};
@@ -190,7 +343,8 @@ dialog .cap div{flex:1}
   }
   var of=function(t){return items.filter(function(i){return i.type===t})};
 
-  var TABS=[['downloads','Downloads','release'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['users','User Mods'],['about','About']];
+  var desc=function(){return of('description')[0]||null};
+  var TABS=[['overview','Overview'],['downloads','Downloads','release'],['changelog','Changelog','changelog'],['gallery','Gallery','screenshot'],['resources','Resources','link'],['users','User Mods'],['about','About']];
 
   function renderDownloads(){
     var list=of('release');
@@ -209,11 +363,46 @@ dialog .cap div{flex:1}
     $('q').addEventListener('input',draw);draw();
   }
   function sec(t,a){return a&&a.length?'<h4>'+t+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
+  // Paragraphs and bullet lists parsed from CHANGELOG.txt.
+  function blocks(b){return arr(b).map(function(x){return x.ul?'<ul>'+x.ul.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p>'+esc(x.p)+'</p>'}).join('')}
+  function clText(c){return [c.title,c.version,c.label,c.note,c.description].concat(arr(c.added),arr(c.changed),arr(c.fixed),
+    arr(c.intro).concat.apply([],arr(c.sections).map(function(s){return [{p:s.heading}].concat(s.body)})).map(function(x){return x.ul?x.ul.join(' '):x.p})).join(' ').toLowerCase()}
   function renderChangelog(){
     var l=of('changelog');
-    $('main').innerHTML=l.length?'<div class="cl">'+l.map(function(c){
-      return '<article class="item"><div class="when"><b>'+(c.version?'v'+esc(c.version):'')+'</b>'+fmt(c.date)+'</div><div><h3>'+esc(c.title)+'</h3>'+(c.description?'<p>'+esc(c.description)+'</p>':'')+sec('Added',c.added)+sec('Changed',c.changed)+sec('Fixed',c.fixed)+'</div></article>';
-    }).join('')+'</div>':'<p class="empty">No changelog entries yet.</p>';
+    if(!l.length){$('main').innerHTML='<p class="empty">No changelog entries yet.</p>';return}
+    $('main').innerHTML='<div class="cl"><div class="tools"><input class="search" id="cq" type="search" placeholder="Search the changelog" aria-label="Search the changelog"><button class="btn" id="cx" type="button">Expand all</button></div><div id="cll"></div></div>';
+    var all=false;
+    function draw(){
+      var q=$('cq').value.toLowerCase().trim();
+      var rows=l.filter(function(c){return !q||clText(c).indexOf(q)>-1});
+      $('cll').innerHTML=rows.length?rows.map(function(c,i){
+        var h='<article class="item"><div class="when"><b>'+(c.version?'v'+esc(c.version):'')+'</b>'+fmt(c.date)+
+          (c.label?'<br><span class="lab beta" style="margin-left:0">'+esc(c.label)+'</span>':'')+(c===l[0]?'<br><span class="latest">Latest</span>':'')+'</div><div><h3>'+esc(c.title)+'</h3>'+
+          (c.note?'<span class="note-t">'+esc(c.note)+'</span>':'')+(c.description?'<p>'+esc(c.description)+'</p>':'');
+        if(c._txt){
+          h+=c.intro.length?'<div class="lead">'+blocks(c.intro)+'</div>':'';
+          if(c.sections.length){
+            var open=all||!!q||c===l[0];
+            h+='<details'+(open?' open':'')+'><summary>Full notes <span style="color:var(--muted);font-weight:400">('+c.sections.length+(c.sections.length===1?' section':' sections')+')</span></summary><div class="body">'+
+              c.sections.map(function(s){return '<h4>'+esc(s.heading)+'</h4>'+blocks(s.body)}).join('')+'</div></details>';
+          }
+        }
+        return h+sec('Added',c.added)+sec('Changed',c.changed)+sec('Fixed',c.fixed)+'</div></article>';
+      }).join(''):'<p class="empty">Nothing matches that search.</p>';
+    }
+    $('cq').addEventListener('input',draw);
+    $('cx').addEventListener('click',function(){all=!all;$('cx').textContent=all?'Collapse all':'Expand all';draw()});
+    draw();
+  }
+  function renderOverview(){
+    var d=desc();
+    if(!d){$('main').innerHTML='<p class="empty">The mod description has not been synced from Nexus yet.</p>';return}
+    var src=d.url||site.nexus||'';
+    $('main').innerHTML='<article class="ov"><h2 class="title">'+esc(d.title||site.name||'')+'</h2>'+
+      '<div class="meta">'+(d.author?'by '+esc(d.author):'')+(d.version?(d.author?' · ':'')+'v'+esc(d.version):'')+'</div>'+
+      '<div class="acts"><a class="btn primary" href="#downloads">Downloads</a>'+(src?'<a class="btn" href="'+url(src)+'" target="_blank" rel="noopener">View on Nexus Mods</a>':'')+'<a class="btn" href="#changelog">Changelog</a></div>'+
+      '<div class="bb">'+bbcode(d.bbcode||d.description||'')+'</div>'+
+      (src?'<p class="src">This description is synced from the mod\'s <a href="'+url(src)+'" target="_blank" rel="noopener">Nexus Mods page</a>.</p>':'')+'</article>';
   }
   function renderGallery(){
     shots=of('screenshot');
@@ -280,10 +469,10 @@ dialog .cap div{flex:1}
     if(rs.length)h+='<h3 class="sub">More links</h3><div class="res">'+rs.map(function(x){return '<a class="r" href="'+url(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.title||x.url)+'</b><span>'+esc(x.description||'')+'</span></a>'}).join('')+'</div>';
     $('main').innerHTML=h+'</article>';
   }
-  var R={downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,users:renderUsers,about:renderAbout};
+  var R={overview:renderOverview,downloads:renderDownloads,changelog:renderChangelog,gallery:renderGallery,resources:renderResources,users:renderUsers,about:renderAbout};
 
   function show(){
-    var parts=location.hash.slice(1).split('/'),n=parts[0];if(!R[n])n='downloads';
+    var parts=location.hash.slice(1).split('/'),n=parts[0];if(!R[n]||(n==='overview'&&!desc()))n=desc()?'overview':'downloads';
     Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected',b.dataset.t===n)});
     if(n==='users'&&parts.length>=3){
       var u='',f='';try{u=decodeURIComponent(parts[1]);f=decodeURIComponent(parts.slice(2).join('/'))}catch(e){}
@@ -306,7 +495,7 @@ dialog .cap div{flex:1}
     $('dc').href=url(site.discord);$('gh').href=url(site.github);
     await loadContent();
     await loadUsers();
-    $('tabs').innerHTML=TABS.map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userMods.length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
+    $('tabs').innerHTML=TABS.filter(function(t){return t[0]!=='overview'||desc()}).map(function(t){var c=t[2]?of(t[2]).length:(t[0]==='users'?userMods.length:null);return '<button class="tab" role="tab" data-t="'+t[0]+'">'+t[1]+(c!=null?'<span class="n">'+c+'</span>':'')+'</button>'}).join('');
     $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)location.hash=b.dataset.t});
     window.addEventListener('hashchange',show);
     if(bad.length)$('warn').innerHTML='<div class="note">These files are not valid JSON and were skipped: '+bad.map(esc).join(', ')+'. Check for a missing comma or quote.</div>';
