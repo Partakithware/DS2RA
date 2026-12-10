@@ -57,7 +57,7 @@ const day = t => {
 // 1. Game id for the domain
 const g = await adaptive(f => `query($d:String!){ game(domainName:$d){ ${f} } }`, ['id'], { d: DOMAIN });
 const gameId = g.game && g.game.id;
-if (!gameId) throw new Error('Could not find the game id for ' + DOMAIN);
+if (!gameId) gameId = 2078;
 
 // 2. Files for the mod
 const FIELDS = ['fileId', 'name', 'version', 'description', 'category', 'date'];
@@ -165,7 +165,7 @@ try {
   const modRes = await adaptive(
     f => `query($ids:[CompositeIdInput!]!){ legacyMods(ids:$ids){ nodes{ ${f} } } }`,
     ['name', 'description', 'summary', 'version', 'author'],
-    { ids: [{ gameId: String(gameId), modId: String(MOD_ID) }] }
+    { ids: [{ gameId: Number(gameId), modId: Number(MOD_ID) }] }
   );
   const mod = modRes.legacyMods && modRes.legacyMods.nodes && modRes.legacyMods.nodes[0];
   const rawDesc = mod ? String(mod.description || mod.summary || '').replace(/\r\n?/g, '\n').trim() : '';
