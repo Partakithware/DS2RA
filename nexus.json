@@ -11,6 +11,28 @@
     },
     {
       "type": "release",
+      "title": "DungeonSiege2Remastered 0.6.7 All In One",
+      "version": "0.6.7",
+      "channel": "stable",
+      "date": "2026-12-11",
+      "description": "This All-in-One download has everything ready-made: the menu files and every AI Upscaled texture, the UI and Menu Textures and the Game Textures (terrain, characters, items, weapons, effects), and for Broken World Remastered Broken World's own.",
+      "tags": [
+        "main",
+        "nexus"
+      ],
+      "links": [
+        {
+          "label": "Download on Nexus",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183?tab=files&file_id=987"
+        },
+        {
+          "label": "Mod page",
+          "url": "https://www.nexusmods.com/dungeonsiegeii/mods/183"
+        }
+      ]
+    },
+    {
+      "type": "release",
       "title": "Autocast Expansion",
       "version": "0.6.7",
       "channel": "stable",
